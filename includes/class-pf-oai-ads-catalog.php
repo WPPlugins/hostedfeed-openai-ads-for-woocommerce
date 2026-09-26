@@ -1,0 +1,383 @@
+<?php
+/**
+ * WooCommerce catalog to OpenAI Ads feed conversion.
+ *
+ * @package ProductFeedForOpenAIAds
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+final class PF_OAI_Ads_Catalog {
+	const COLUMNS = array(
+		'item_id',
+		'group_id',
+		'listing_has_variations',
+		'variant_dict',
+		'title',
+		'description',
+		'url',
+		'brand',
+		'seller_name',
+		'image_url',
+		'availability',
+		'price',
+		'gtin',
+		'mpn',
+		'condition',
+		'product_category',
+		'sale_price',
+		'additional_image_urls',
+		'seller_url',
+		'is_eligible_search',
+		'is_eligible_checkout',
+		'is_ads_eligible',
+	);
+
+	public function build_snapshot() {
+		$rows         = array();
+		$source_items = 0;
+		$page         = 1;
+
+		do {
+			$result = wc_get_products(
+				array(
+					'status'   => 'publish',
+					'limit'    => 100,
+					'page'     => $page,
+					'paginate' => true,
+					'orderby'  => 'ID',
+					'order'    => 'ASC',
+					'return'   => 'objects',
+				)
+			);
+
+			foreach ( $result->products as $product ) {
+				if ( ! $product instanceof WC_Product || 'hidden' === $product->get_catalog_visibility() ) {
+					continue;
+				}
+
+				if ( $product->is_type( 'variable' ) ) {
+					foreach ( $product->get_children() as $variation_id ) {
+						$variation = wc_get_product( $variation_id );
+						if ( ! $variation instanceof WC_Product_Variation || 'publish' !== get_post_status( $variation_id ) ) {
+							continue;
+						}
+						++$source_items;
+						$row = $this->product_row( $variation, $product );
+						if ( null !== $row ) {
+							$rows[] = $row;
+						}
+					}
+					continue;
+				}
+
+				if ( ! $product->is_type( 'simple' ) ) {
+					continue;
+				}
+
+				++$source_items;
+				$row = $this->product_row( $product );
+				if ( null !== $row ) {
+					$rows[] = $row;
+				}
+			}
+
+			++$page;
+		} while ( $page <= $result->max_num_pages );
+
+		if ( empty( $rows ) ) {
+			return new WP_Error( 'catalog_data', __( 'No eligible products could be added to the feed.', 'hostedfeed-openai-ads-for-woocommerce' ) );
+		}
+
+		return array(
+			'csv'            => $this->render_csv( $rows ),
+			'source_items'   => $source_items,
+			'output_items'   => count( $rows ),
+			'excluded_items' => max( 0, $source_items - count( $rows ) ),
+		);
+	}
+
+	private function product_row( WC_Product $product, ?WC_Product $parent = null ) {
+		$source      = $parent ? $parent : $product;
+		$title       = $this->title( $product, $parent );
+		$description = $this->description( $product, $parent );
+		$url         = $product->get_permalink();
+		$image_url   = $this->image_url( $product, $parent );
+		$brand       = $this->brand( $source );
+		$price       = $this->money( $this->regular_price( $product ) );
+		$variants    = $this->variant_data( $product, $parent );
+
+		if ( '' === $title || '' === $description || ! wp_http_validate_url( $url ) || ! wp_http_validate_url( $image_url ) || '' === $brand || '' === $price || is_wp_error( $variants ) ) {
+			return null;
+		}
+
+		$sale_price = '';
+		if ( $product->is_on_sale() ) {
+			$sale_price = $this->money( $product->get_sale_price() );
+		}
+
+		return array(
+			'item_id'               => $this->item_id( $product ),
+			'group_id'              => $variants['group_id'],
+			'listing_has_variations' => $variants['listing_has_variations'],
+			'variant_dict'         => $variants['variant_dict'],
+			'title'                => $title,
+			'description'          => $description,
+			'url'                  => esc_url_raw( $url ),
+			'brand'                => $brand,
+			'seller_name'          => $this->plain_text( get_bloginfo( 'name' ) ),
+			'image_url'            => esc_url_raw( $image_url ),
+			'availability'         => $this->availability( $product ),
+			'price'                => $price,
+			'gtin'                 => $this->gtin( $product ),
+			'mpn'                  => $product instanceof WC_Product_Variation ? '' : $this->attribute_value( $product, array( 'pa_mpn', 'mpn' ) ),
+			'condition'            => $this->condition( $source ),
+			'product_category'     => $this->category( $source ),
+			'sale_price'           => $sale_price,
+			'additional_image_urls' => $this->additional_images( $product ),
+			'seller_url'           => esc_url_raw( home_url( '/' ) ),
+			'is_eligible_search'   => 'true',
+			'is_eligible_checkout' => 'false',
+			'is_ads_eligible'      => 'true',
+		);
+	}
+
+	private function variant_data( WC_Product $product, ?WC_Product $parent = null ) {
+		if ( ! $product instanceof WC_Product_Variation || ! $parent ) {
+			return array(
+				'group_id'              => '',
+				'listing_has_variations' => '',
+				'variant_dict'          => '',
+			);
+		}
+
+		$options = array();
+		foreach ( $product->get_variation_attributes() as $name => $value ) {
+			if ( '' === (string) $value ) {
+				continue;
+			}
+
+			$name  = preg_replace( '/^attribute_/', '', $name );
+			$label = wc_attribute_label( $name, $parent );
+			if ( taxonomy_exists( $name ) ) {
+				$term = get_term_by( 'slug', $value, $name );
+				if ( $term && ! is_wp_error( $term ) ) {
+					$value = $term->name;
+				}
+			}
+
+			$label = $this->plain_text( $label );
+			$value = $this->plain_text( $value );
+			if ( '' !== $label && '' !== $value ) {
+				$options[ $label ] = $value;
+			}
+		}
+
+		if ( empty( $options ) ) {
+			return new WP_Error( 'variant_data', __( 'A variation has no selected options.', 'hostedfeed-openai-ads-for-woocommerce' ) );
+		}
+
+		return array(
+			'group_id'              => 'wc_product_' . $parent->get_id(),
+			'listing_has_variations' => 'true',
+			'variant_dict'          => wp_json_encode( $options, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ),
+		);
+	}
+
+	private function item_id( WC_Product $product ) {
+		return ( $product instanceof WC_Product_Variation ? 'wc_variation_' : 'wc_product_' ) . $product->get_id();
+	}
+
+	private function title( WC_Product $product, ?WC_Product $parent = null ) {
+		$title = $parent ? $parent->get_name() : $product->get_name();
+		if ( $product instanceof WC_Product_Variation ) {
+			$attributes = wc_get_formatted_variation( $product, true, false, true );
+			if ( $attributes ) {
+				$title .= ' - ' . $attributes;
+			}
+		}
+
+		return $this->truncate( $this->plain_text( $title ), 150 );
+	}
+
+	private function description( WC_Product $product, ?WC_Product $parent = null ) {
+		$description = $product->get_description();
+		if ( '' === trim( $description ) && $parent ) {
+			$description = $parent->get_short_description();
+			if ( '' === trim( $description ) ) {
+				$description = $parent->get_description();
+			}
+		}
+		if ( '' === trim( $description ) ) {
+			$description = $product->get_short_description();
+		}
+		if ( '' === trim( $description ) ) {
+			$description = $parent ? $parent->get_name() : $product->get_name();
+		}
+
+		return $this->truncate( str_replace( '"', "'", $this->plain_text( $description ) ), 1500 );
+	}
+
+	private function image_url( WC_Product $product, ?WC_Product $parent = null ) {
+		$image_id = $product->get_image_id();
+		if ( ! $image_id && $parent ) {
+			$image_id = $parent->get_image_id();
+		}
+		return $image_id ? (string) wp_get_attachment_url( $image_id ) : '';
+	}
+
+	private function brand( WC_Product $product ) {
+		$brands = get_the_terms( $product->get_id(), 'product_brand' );
+		if ( is_array( $brands ) && 1 === count( $brands ) ) {
+			return $this->plain_text( $brands[0]->name );
+		}
+		if ( is_array( $brands ) && count( $brands ) > 1 ) {
+			return '';
+		}
+
+		return $this->attribute_value( $product, array( 'pa_brand', 'brand', 'marka' ) );
+	}
+
+	private function attribute_value( WC_Product $product, array $names ) {
+		foreach ( $product->get_attributes() as $attribute ) {
+			$name = strtolower( wc_clean( $attribute->get_name() ) );
+			if ( in_array( $name, $names, true ) ) {
+				if ( $attribute->is_taxonomy() ) {
+					$values = wc_get_product_terms( $product->get_id(), $attribute->get_name(), array( 'fields' => 'names' ) );
+				} else {
+					$values = $attribute->get_options();
+				}
+				if ( is_array( $values ) && 1 === count( $values ) ) {
+					return $this->plain_text( (string) reset( $values ) );
+				}
+			}
+		}
+
+		return '';
+	}
+
+	private function condition( WC_Product $product ) {
+		$value = strtolower( $this->attribute_value( $product, array( 'pa_condition', 'condition', 'stan' ) ) );
+		return in_array( $value, array( 'new', 'refurbished', 'used' ), true ) ? $value : '';
+	}
+
+	private function category( WC_Product $product ) {
+		$terms = get_the_terms( $product->get_id(), 'product_cat' );
+		if ( is_wp_error( $terms ) || empty( $terms ) ) {
+			return '';
+		}
+
+		usort(
+			$terms,
+			static function ( $left, $right ) {
+				$depth = count( get_ancestors( $right->term_id, 'product_cat', 'taxonomy' ) ) - count( get_ancestors( $left->term_id, 'product_cat', 'taxonomy' ) );
+				return 0 !== $depth ? $depth : $left->term_id - $right->term_id;
+			}
+		);
+		$path   = array_reverse( get_ancestors( $terms[0]->term_id, 'product_cat', 'taxonomy' ) );
+		$path[] = $terms[0]->term_id;
+		$names  = array();
+		foreach ( $path as $term_id ) {
+			$term = get_term( $term_id, 'product_cat' );
+			if ( $term && ! is_wp_error( $term ) ) {
+				$names[] = $this->plain_text( $term->name );
+			}
+		}
+		return implode( ' > ', $names );
+	}
+
+	private function additional_images( WC_Product $product ) {
+		if ( $product instanceof WC_Product_Variation ) {
+			return '';
+		}
+		$images = array();
+		foreach ( $product->get_gallery_image_ids() as $image_id ) {
+			$url = wp_get_attachment_url( $image_id );
+			if ( $url && wp_http_validate_url( $url ) && $image_id !== $product->get_image_id() ) {
+				$images[] = str_replace( ',', '%2C', esc_url_raw( $url ) );
+			}
+		}
+		return implode( ',', array_unique( $images ) );
+	}
+
+	private function regular_price( WC_Product $product ) {
+		$price = $product->get_regular_price();
+		return '' !== $price ? $price : $product->get_price();
+	}
+
+	private function money( $amount ) {
+		if ( '' === (string) $amount || ! is_numeric( $amount ) || (float) $amount <= 0 ) {
+			return '';
+		}
+
+		return wc_format_decimal( $amount, 2 ) . ' ' . get_woocommerce_currency();
+	}
+
+	private function availability( WC_Product $product ) {
+		if ( $product->is_on_backorder( 1 ) ) {
+			return 'backorder';
+		}
+		if ( $product->is_in_stock() ) {
+			return 'in_stock';
+		}
+
+		return 'out_of_stock';
+	}
+
+	private function gtin( WC_Product $product ) {
+		$value = method_exists( $product, 'get_global_unique_id' ) ? $product->get_global_unique_id() : $product->get_meta( '_global_unique_id', true );
+		$value = preg_replace( '/[^0-9]/', '', (string) $value );
+		return $this->valid_gtin( $value ) ? $value : '';
+	}
+
+	private function valid_gtin( $value ) {
+		$length = strlen( $value );
+		if ( ! in_array( $length, array( 8, 12, 13, 14 ), true ) ) {
+			return false;
+		}
+
+		$sum    = 0;
+		$weight = 3;
+		for ( $index = $length - 2; $index >= 0; --$index ) {
+			$sum   += (int) $value[ $index ] * $weight;
+			$weight = 3 === $weight ? 1 : 3;
+		}
+
+		return ( 10 - ( $sum % 10 ) ) % 10 === (int) $value[ $length - 1 ];
+	}
+
+	private function plain_text( $value ) {
+		return trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( html_entity_decode( (string) $value, ENT_QUOTES, 'UTF-8' ) ) ) );
+	}
+
+	private function truncate( $value, $length ) {
+		return function_exists( 'mb_substr' ) ? mb_substr( $value, 0, $length ) : substr( $value, 0, $length );
+	}
+
+	private function render_csv( array $rows ) {
+		$csv = $this->csv_line( self::COLUMNS );
+		foreach ( $rows as $row ) {
+			$values = array();
+			foreach ( self::COLUMNS as $column ) {
+				$values[] = isset( $row[ $column ] ) ? $row[ $column ] : '';
+			}
+			$csv .= $this->csv_line( $values );
+		}
+
+		return $csv;
+	}
+
+	private function csv_line( array $values ) {
+		$escaped = array_map(
+			static function ( $value ) {
+				$value = (string) $value;
+				if ( preg_match( '/[",\r\n]/', $value ) ) {
+					return '"' . str_replace( '"', '""', $value ) . '"';
+				}
+				return $value;
+			},
+			$values
+		);
+		return implode( ',', $escaped ) . "\r\n";
+	}
+}
