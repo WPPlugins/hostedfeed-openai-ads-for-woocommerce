@@ -4,7 +4,7 @@ Tags: woocommerce, product feed, openai ads, chatgpt ads, catalog
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -71,6 +71,9 @@ The plugin stores the generated product CSV under the WordPress uploads director
 OpenAI retrieves the file after the store owner adds its Hosted URL in OpenAI Ads. That retrieval is governed by the store owner's agreement with OpenAI.
 
 == Changelog ==
+
+= 1.0.1 =
+* Add Polish (pl_PL) localization for the WooCommerce administration screen.
 
 = 1.0.0 =
 * Initial release with simple products, variable products, hosted CSV generation, daily updates, manual regeneration, and URL rotation.

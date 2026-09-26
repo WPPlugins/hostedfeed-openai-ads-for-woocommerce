@@ -1,0 +1,157 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: HostedFeed 1.0.1\n"
+"Report-Msgid-Bugs-To: hello@syntropicsignal.ai\n"
+"POT-Creation-Date: 2026-09-26 19:07+0200\n"
+"PO-Revision-Date: 2026-09-26 19:07+0200\n"
+"Last-Translator: Syntropic <hello@syntropicsignal.ai>\n"
+"Language-Team: Polish\n"
+"Language: pl_PL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+msgid "OpenAI Ads Product Feed"
+msgstr "Plik produktowy OpenAI Ads"
+
+msgid "OpenAI Ads Feed"
+msgstr "Plik produktowy OpenAI Ads"
+
+msgid "Copied"
+msgstr "Skopiowano"
+
+msgid "Copy URL"
+msgstr "Kopiuj adres URL"
+
+msgid "Settings"
+msgstr "Ustawienia"
+
+msgid "HostedFeed requires WooCommerce to be installed and active."
+msgstr "HostedFeed wymaga zainstalowanego i aktywnego WooCommerce."
+
+msgid "You do not have permission to manage this feed."
+msgstr "Nie masz uprawnień do zarządzania tym plikiem produktowym."
+
+msgid "HostedFeed – Product Feed for OpenAI Ads"
+msgstr "HostedFeed – plik produktowy dla OpenAI Ads"
+
+msgid "Generate a hosted WooCommerce product feed and keep it current automatically."
+msgstr "Utwórz plik produktowy WooCommerce dostępny pod adresem URL i aktualizuj go automatycznie."
+
+msgid "Setup"
+msgstr "Konfiguracja"
+
+msgid "Create your hosted product feed"
+msgstr "Utwórz plik produktowy dostępny pod adresem URL"
+
+msgid "Not generated"
+msgstr "Nieutworzony"
+
+msgid "Generate the feed"
+msgstr "Utwórz plik produktowy"
+
+msgid "The plugin creates a CSV file from published WooCommerce products and variations."
+msgstr "Wtyczka utworzy plik CSV z opublikowanych produktów WooCommerce i ich wariantów."
+
+msgid "Copy the hosted URL"
+msgstr "Skopiuj adres URL pliku"
+
+msgid "The URL stays the same while the file is refreshed every day."
+msgstr "Adres URL pozostaje taki sam, a plik jest aktualizowany codziennie."
+
+msgid "Add it in OpenAI Ads"
+msgstr "Dodaj go w OpenAI Ads"
+
+msgid "Create a feed using Hosted URL and paste the URL from this page."
+msgstr "Utwórz plik produktowy z użyciem opcji Hosted URL i wklej adres z tej strony."
+
+msgid "Generate product feed"
+msgstr "Utwórz plik produktowy"
+
+msgid "Hosted product feed"
+msgstr "Plik produktowy dostępny pod adresem URL"
+
+msgid "The latest update failed"
+msgstr "Ostatnia aktualizacja nie powiodła się"
+
+msgid "Your feed is ready"
+msgstr "Plik produktowy jest gotowy"
+
+msgid "Needs attention"
+msgstr "Wymaga uwagi"
+
+msgid "Available"
+msgstr "Dostępny"
+
+msgid "Hosted URL"
+msgstr "Adres URL pliku"
+
+msgid "Add this address as a Hosted URL feed in OpenAI Ads. Treat the URL as private and rotate it if it is shared accidentally."
+msgstr "Dodaj ten adres w OpenAI Ads jako plik Hosted URL. Traktuj go jako poufny i zmień, jeśli zostanie przypadkowo udostępniony."
+
+msgid "Last generated"
+msgstr "Ostatnio utworzono"
+
+msgid "Next scheduled update"
+msgstr "Następna zaplanowana aktualizacja"
+
+msgid "WooCommerce items"
+msgstr "Produkty WooCommerce"
+
+msgid "Included in feed"
+msgstr "Uwzględnione w pliku"
+
+msgid "Excluded"
+msgstr "Pominięte"
+
+msgid "Regenerate now"
+msgstr "Utwórz ponownie"
+
+msgid "Open OpenAI Ads"
+msgstr "Otwórz OpenAI Ads"
+
+msgid "Feed URL"
+msgstr "Adres URL pliku"
+
+msgid "Rotating the URL creates a new address and removes the old feed file. Update the address in OpenAI Ads immediately after rotating it."
+msgstr "Zmiana adresu URL tworzy nowy adres i usuwa poprzedni plik. Po zmianie od razu zaktualizuj adres w OpenAI Ads."
+
+msgid "Rotate feed URL"
+msgstr "Zmień adres URL pliku"
+
+msgid "The product feed was generated."
+msgstr "Plik produktowy został utworzony."
+
+msgid "A new feed URL was generated and the old file was removed."
+msgstr "Utworzono nowy adres URL pliku i usunięto poprzedni plik."
+
+msgid "The feed could not be generated."
+msgstr "Nie udało się utworzyć pliku produktowego."
+
+msgid "Contact support"
+msgstr "Skontaktuj się z pomocą techniczną"
+
+msgid "Rotate the feed URL?"
+msgstr "Czy zmienić adres URL pliku?"
+
+msgid "Not yet"
+msgstr "Jeszcze nie"
+
+msgid "No eligible products could be added to the feed."
+msgstr "Nie można dodać żadnych kwalifikujących się produktów do pliku."
+
+msgid "A variation has no selected options."
+msgstr "Wariant nie ma wybranych opcji."
+
+msgid "The feed directory could not be created."
+msgstr "Nie udało się utworzyć katalogu pliku produktowego."
+
+msgid "The temporary feed file could not be created."
+msgstr "Nie udało się utworzyć tymczasowego pliku produktowego."
+
+msgid "The product feed could not be written."
+msgstr "Nie udało się zapisać pliku produktowego."
+
+msgid "WooCommerce must be active to generate the feed."
+msgstr "Aby utworzyć plik produktowy, WooCommerce musi być aktywne."

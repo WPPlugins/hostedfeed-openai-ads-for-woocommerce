@@ -12,9 +12,9 @@ document.addEventListener('click', function (event) {
 	input.select();
 	input.setSelectionRange(0, input.value.length);
 	navigator.clipboard.writeText(input.value).then(function () {
-		button.textContent = 'Copied';
+		button.textContent = pfOaiAdsAdmin.copied;
 		window.setTimeout(function () {
-			button.textContent = 'Copy URL';
+			button.textContent = pfOaiAdsAdmin.copyUrl;
 		}, 1600);
 	});
 });

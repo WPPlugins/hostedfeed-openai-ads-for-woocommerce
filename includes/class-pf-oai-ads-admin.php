@@ -46,6 +46,14 @@ final class PF_OAI_Ads_Admin {
 
 		wp_enqueue_style( 'pf-oai-ads-admin', PF_OAI_ADS_URL . 'assets/admin.css', array(), PF_OAI_ADS_VERSION );
 		wp_enqueue_script( 'pf-oai-ads-admin', PF_OAI_ADS_URL . 'assets/admin.js', array(), PF_OAI_ADS_VERSION, true );
+		wp_localize_script(
+			'pf-oai-ads-admin',
+			'pfOaiAdsAdmin',
+			array(
+				'copied'   => __( 'Copied', 'hostedfeed-openai-ads-for-woocommerce' ),
+				'copyUrl'  => __( 'Copy URL', 'hostedfeed-openai-ads-for-woocommerce' ),
+			)
+		);
 	}
 
 	public function plugin_action_links( array $links ) {

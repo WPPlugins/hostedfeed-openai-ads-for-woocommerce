@@ -1,0 +1,217 @@
+# HostedFeed – Product Feed for OpenAI Ads for WooCommerce
+# Copyright (C) 2026 Syntropic
+# This file is distributed under the same license as the HostedFeed package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: HostedFeed 1.0.1\n"
+"Report-Msgid-Bugs-To: hello@syntropicsignal.ai\n"
+"POT-Creation-Date: 2026-09-26 19:07+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: HostedFeed translators\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:34
+msgid "OpenAI Ads Product Feed"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:35
+msgid "OpenAI Ads Feed"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:53
+msgid "Copied"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:54
+#: plugin/includes/class-pf-oai-ads-admin.php:159
+msgid "Copy URL"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:63
+msgid "Settings"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:75
+msgid "HostedFeed requires WooCommerce to be installed and active."
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:82
+#: plugin/includes/class-pf-oai-ads-admin.php:231
+msgid "You do not have permission to manage this feed."
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:93
+msgid "HostedFeed – Product Feed for OpenAI Ads"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:94
+msgid ""
+"Generate a hosted WooCommerce product feed and keep it current automatically."
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:126
+msgid "Setup"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:127
+msgid "Create your hosted product feed"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:129
+msgid "Not generated"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:133
+msgid "Generate the feed"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:133
+msgid ""
+"The plugin creates a CSV file from published WooCommerce products and "
+"variations."
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:134
+msgid "Copy the hosted URL"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:134
+msgid "The URL stays the same while the file is refreshed every day."
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:135
+msgid "Add it in OpenAI Ads"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:135
+msgid "Create a feed using Hosted URL and paste the URL from this page."
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:138
+msgid "Generate product feed"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:150
+msgid "Hosted product feed"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:151
+msgid "The latest update failed"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:151
+msgid "Your feed is ready"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:153
+msgid "Needs attention"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:153
+msgid "Available"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:156
+msgid "Hosted URL"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:161
+msgid ""
+"Add this address as a Hosted URL feed in OpenAI Ads. Treat the URL as "
+"private and rotate it if it is shared accidentally."
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:164
+msgid "Last generated"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:165
+msgid "Next scheduled update"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:169
+msgid "WooCommerce items"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:170
+msgid "Included in feed"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:171
+msgid "Excluded"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:175
+msgid "Regenerate now"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:176
+msgid "Open OpenAI Ads"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:181
+msgid "Feed URL"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:182
+msgid ""
+"Rotating the URL creates a new address and removes the old feed file. Update "
+"the address in OpenAI Ads immediately after rotating it."
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:183
+msgid "Rotate feed URL"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:190
+msgid "The product feed was generated."
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:191
+msgid "A new feed URL was generated and the old file was removed."
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:195
+msgid "The feed could not be generated."
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:206
+msgid "Contact support"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:224
+msgid "Rotate the feed URL?"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-admin.php:251
+msgid "Not yet"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-catalog.php:89
+msgid "No eligible products could be added to the feed."
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-catalog.php:177
+msgid "A variation has no selected options."
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-feed-file.php:74
+msgid "The feed directory could not be created."
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-feed-file.php:79
+msgid "The temporary feed file could not be created."
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-feed-file.php:86
+msgid "The product feed could not be written."
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-plugin.php:91
+msgid "WooCommerce must be active to generate the feed."
+msgstr ""
