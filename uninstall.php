@@ -1,9 +1,4 @@
 <?php
-/**
- * Plugin uninstall cleanup.
- *
- * @package ProductFeedForOpenAIAds
- */
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
@@ -37,4 +32,6 @@ if ( preg_match( '/^[a-z0-9]{40}$/', $pf_oai_ads_token ) ) {
 
 delete_option( 'pf_oai_ads_feed_token' );
 delete_option( 'pf_oai_ads_status' );
+delete_option( 'pf_oai_ads_categories' );
+delete_option( 'pf_oai_ads_pixel' );
 wp_clear_scheduled_hook( 'pf_oai_ads_daily_sync' );

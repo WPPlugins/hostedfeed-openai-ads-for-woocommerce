@@ -1,9 +1,4 @@
 <?php
-/**
- * WooCommerce catalog to OpenAI Ads feed conversion.
- *
- * @package ProductFeedForOpenAIAds
- */
 
 defined( 'ABSPATH' ) || exit;
 
@@ -25,15 +20,19 @@ final class PF_OAI_Ads_Catalog {
 		'mpn',
 		'condition',
 		'product_category',
+		'color',
+		'size',
+		'material',
 		'sale_price',
 		'additional_image_urls',
 		'seller_url',
+		'store_country',
 		'is_eligible_search',
 		'is_eligible_checkout',
 		'is_ads_eligible',
 	);
 
-	public function build_snapshot() {
+	public function build_snapshot( array $selected_categories = array() ) {
 		$rows         = array();
 		$source_items = 0;
 		$page         = 1;
@@ -53,6 +52,9 @@ final class PF_OAI_Ads_Catalog {
 
 			foreach ( $result->products as $product ) {
 				if ( ! $product instanceof WC_Product || 'hidden' === $product->get_catalog_visibility() ) {
+					continue;
+				}
+				if ( ! $this->matches_categories( $product, $selected_categories ) ) {
 					continue;
 				}
 
@@ -97,6 +99,25 @@ final class PF_OAI_Ads_Catalog {
 		);
 	}
 
+	private function matches_categories( WC_Product $product, array $selected_categories ) {
+		if ( empty( $selected_categories ) ) {
+			return true;
+		}
+
+		foreach ( $product->get_category_ids() as $category_id ) {
+			if ( in_array( absint( $category_id ), $selected_categories, true ) ) {
+				return true;
+			}
+
+			$ancestors = get_ancestors( absint( $category_id ), 'product_cat', 'taxonomy' );
+			if ( array_intersect( $selected_categories, array_map( 'absint', $ancestors ) ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	private function product_row( WC_Product $product, ?WC_Product $parent = null ) {
 		$source      = $parent ? $parent : $product;
 		$title       = $this->title( $product, $parent );
@@ -106,6 +127,7 @@ final class PF_OAI_Ads_Catalog {
 		$brand       = $this->brand( $source );
 		$price       = $this->money( $this->regular_price( $product ) );
 		$variants    = $this->variant_data( $product, $parent );
+		$attributes  = is_wp_error( $variants ) ? array() : $this->product_attributes( $source, $variants );
 
 		if ( '' === $title || '' === $description || ! wp_http_validate_url( $url ) || ! wp_http_validate_url( $image_url ) || '' === $brand || '' === $price || is_wp_error( $variants ) ) {
 			return null;
@@ -133,13 +155,23 @@ final class PF_OAI_Ads_Catalog {
 			'mpn'                  => $product instanceof WC_Product_Variation ? '' : $this->attribute_value( $product, array( 'pa_mpn', 'mpn' ) ),
 			'condition'            => $this->condition( $source ),
 			'product_category'     => $this->category( $source ),
+			'color'                => $attributes['color'],
+			'size'                 => $attributes['size'],
+			'material'             => $attributes['material'],
 			'sale_price'           => $sale_price,
 			'additional_image_urls' => $this->additional_images( $product ),
 			'seller_url'           => esc_url_raw( home_url( '/' ) ),
 			'is_eligible_search'   => 'true',
 			'is_eligible_checkout' => 'false',
 			'is_ads_eligible'      => 'true',
+			'store_country'        => $this->store_country(),
 		);
+	}
+
+	private function store_country() {
+		$base_location = wc_get_base_location();
+		$country       = isset( $base_location['country'] ) ? strtoupper( $base_location['country'] ) : '';
+		return preg_match( '/^[A-Z]{2}$/', $country ) ? $country : '';
 	}
 
 	private function variant_data( WC_Product $product, ?WC_Product $parent = null ) {
@@ -148,10 +180,18 @@ final class PF_OAI_Ads_Catalog {
 				'group_id'              => '',
 				'listing_has_variations' => '',
 				'variant_dict'          => '',
+				'color'                 => '',
+				'size'                  => '',
+				'material'              => '',
 			);
 		}
 
 		$options = array();
+		$attributes = array(
+			'color'    => '',
+			'size'     => '',
+			'material' => '',
+		);
 		foreach ( $product->get_variation_attributes() as $name => $value ) {
 			if ( '' === (string) $value ) {
 				continue;
@@ -170,6 +210,13 @@ final class PF_OAI_Ads_Catalog {
 			$value = $this->plain_text( $value );
 			if ( '' !== $label && '' !== $value ) {
 				$options[ $label ] = $value;
+				$key = $this->feed_attribute_name( $name );
+				if ( ! $key ) {
+					$key = $this->feed_attribute_name( $label );
+				}
+				if ( $key ) {
+					$attributes[ $key ] = $value;
+				}
 			}
 		}
 
@@ -177,11 +224,47 @@ final class PF_OAI_Ads_Catalog {
 			return new WP_Error( 'variant_data', __( 'A variation has no selected options.', 'hostedfeed-openai-ads-for-woocommerce' ) );
 		}
 
-		return array(
-			'group_id'              => 'wc_product_' . $parent->get_id(),
-			'listing_has_variations' => 'true',
-			'variant_dict'          => wp_json_encode( $options, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ),
+		return array_merge(
+			$attributes,
+			array(
+				'group_id'              => 'wc_product_' . $parent->get_id(),
+				'listing_has_variations' => 'true',
+				'variant_dict'          => wp_json_encode( $options, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ),
+			)
 		);
+	}
+
+	private function product_attributes( WC_Product $product, array $variants ) {
+		$attributes = array(
+			'color'    => $this->attribute_value( $product, array( 'pa_color', 'color', 'colour', 'pa_colour', 'colour', 'pa_kolor', 'kolor' ) ),
+			'size'     => $this->attribute_value( $product, array( 'pa_size', 'size', 'pa_rozmiar', 'rozmiar' ) ),
+			'material' => $this->attribute_value( $product, array( 'pa_material', 'material', 'pa_materiał', 'materiał' ) ),
+		);
+
+		foreach ( $attributes as $name => $value ) {
+			if ( ! empty( $variants[ $name ] ) ) {
+				$attributes[ $name ] = $variants[ $name ];
+			}
+		}
+
+		return $attributes;
+	}
+
+	private function feed_attribute_name( $name ) {
+		$name = strtolower( sanitize_title( preg_replace( '/^(?:attribute_|pa_)/', '', (string) $name ) ) );
+		$names = array(
+			'color'    => array( 'color', 'colour', 'kolor' ),
+			'size'     => array( 'size', 'rozmiar' ),
+			'material' => array( 'material', 'materiał' ),
+		);
+
+		foreach ( $names as $field => $aliases ) {
+			if ( in_array( $name, $aliases, true ) ) {
+				return $field;
+			}
+		}
+
+		return '';
 	}
 
 	private function item_id( WC_Product $product ) {
@@ -240,6 +323,9 @@ final class PF_OAI_Ads_Catalog {
 
 	private function attribute_value( WC_Product $product, array $names ) {
 		foreach ( $product->get_attributes() as $attribute ) {
+			if ( ! $attribute instanceof WC_Product_Attribute ) {
+				continue;
+			}
 			$name = strtolower( wc_clean( $attribute->get_name() ) );
 			if ( in_array( $name, $names, true ) ) {
 				if ( $attribute->is_taxonomy() ) {

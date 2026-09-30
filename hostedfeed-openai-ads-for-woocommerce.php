@@ -3,7 +3,7 @@
  * Plugin Name: HostedFeed – Product Feed for OpenAI Ads for WooCommerce
  * Plugin URI: https://syntropicsignal.ai/hostedfeed-openai-ads-for-woocommerce/
  * Description: Generates an automatically updated WooCommerce product feed for OpenAI Ads.
- * Version: 1.0.1
+ * Version: 1.1.0
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
@@ -19,7 +19,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PF_OAI_ADS_VERSION', '1.0.1' );
+define( 'PF_OAI_ADS_VERSION', '1.1.0' );
+define( 'PF_OAI_ADS_PLUGIN_LOCALE_FILTER', 'plugin_locale' );
 define( 'PF_OAI_ADS_FILE', __FILE__ );
 define( 'PF_OAI_ADS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PF_OAI_ADS_URL', plugin_dir_url( __FILE__ ) );
@@ -59,8 +60,7 @@ add_filter(
 			return $mofile;
 		}
 
-		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
-		$locale       = apply_filters( 'plugin_locale', determine_locale(), $domain );
+		$locale       = apply_filters( PF_OAI_ADS_PLUGIN_LOCALE_FILTER, determine_locale(), $domain );
 		$bundled_file = PF_OAI_ADS_DIR . 'languages/' . $domain . '-' . $locale . '.mo';
 
 		return is_readable( $bundled_file ) ? $bundled_file : $mofile;

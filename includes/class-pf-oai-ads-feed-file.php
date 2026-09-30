@@ -1,9 +1,4 @@
 <?php
-/**
- * Hosted product feed storage.
- *
- * @package ProductFeedForOpenAIAds
- */
 
 defined( 'ABSPATH' ) || exit;
 

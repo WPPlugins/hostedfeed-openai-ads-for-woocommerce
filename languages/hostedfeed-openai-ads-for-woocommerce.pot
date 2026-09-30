@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: HostedFeed 1.0.1\n"
+"Project-Id-Version: HostedFeed 1.1.0\n"
 "Report-Msgid-Bugs-To: hello@syntropicsignal.ai\n"
 "POT-Creation-Date: 2026-09-26 19:07+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -214,4 +214,49 @@ msgstr ""
 
 #: plugin/includes/class-pf-oai-ads-plugin.php:91
 msgid "WooCommerce must be active to generate the feed."
+msgstr ""
+
+msgid "Choose product categories"
+msgstr ""
+
+msgid "Leave every category unchecked to include all eligible products. Selecting a category also includes its subcategories."
+msgstr ""
+
+msgid "Product categories could not be loaded."
+msgstr ""
+
+msgid "This store does not have any product categories yet."
+msgstr ""
+
+msgid "Save categories"
+msgstr ""
+
+msgid "Product category selection was saved."
+msgstr ""
+
+msgid "OpenAI Ads Pixel"
+msgstr ""
+
+msgid "Measure product views, cart additions, checkout starts, and paid orders. The Pixel follows the marketing category in the WordPress Consent API."
+msgstr ""
+
+msgid "Pixel ID"
+msgstr ""
+
+msgid "Enable OpenAI Ads Pixel"
+msgstr ""
+
+msgid "Use a consent management plugin that supports the WordPress Consent API to configure marketing consent."
+msgstr ""
+
+msgid "Save Pixel settings"
+msgstr ""
+
+msgid "Pixel settings were saved."
+msgstr ""
+
+msgid "Enter a valid Pixel ID before enabling the Pixel."
+msgstr ""
+
+msgid "To count paid orders as campaign conversions, create a conversion event in OpenAI Ads using this data source and the order_created event, then attach that conversion to your campaign."
 msgstr ""

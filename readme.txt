@@ -4,7 +4,7 @@ Tags: woocommerce, product feed, openai ads, chatgpt ads, catalog
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,7 +16,7 @@ HostedFeed converts published WooCommerce simple products and variations into a 
 
 Generate the feed once, copy its Hosted URL into OpenAI Ads, and keep WP-Cron running. The plugin refreshes the complete file every day and provides a manual update button.
 
-The plugin runs entirely in WordPress. It does not require an API key, a separate account, or an external synchronization service. It does not read customer, order, payment, or checkout data.
+The product feed is generated and hosted in the store's WordPress installation. It does not require an API key or an external feed synchronization service. The optional OpenAI Ads Pixel uses OpenAI's browser SDK and sends events when the WordPress Consent API allows marketing measurement.
 
 This is an independent integration and is not affiliated with, endorsed by, or sponsored by OpenAI. OpenAI is a trademark of OpenAI, L.L.C. WooCommerce is a trademark of Automattic Inc.
 
@@ -42,11 +42,17 @@ Yes. The plugin creates the feed file, but the store owner adds its URL and mana
 
 Published simple products and published variations of variable products are supported. Each item needs a title, description, public product URL, public image, brand, positive price, and stock status. Variations inherit the parent image, description, brand, and category when needed.
 
+In the plugin settings, you can limit the feed to selected product categories. Selecting a parent category also includes products assigned to its subcategories. With no categories selected, all eligible products are included.
+
 The brand is read from WooCommerce Brands or a product brand attribute. Products without a brand are omitted; the store name is not used as a substitute. SKU is not treated as a manufacturer part number. Physical condition is included only when a `Condition` or `Stan` attribute explicitly contains `new`, `used`, or `refurbished`. Check the resulting feed before using it for second-hand or refurbished goods.
+
+When provided by product attributes, color, size, and material are included in the feed. Variations use their selected values and inherit other values from the parent product.
+
+The feed includes the two-letter country code configured as the WooCommerce store location.
 
 = Does the plugin send customer or order data? =
 
-No. It reads WooCommerce product catalog data only.
+The product feed contains only catalog data. If the optional Pixel is enabled, it sends page, product, cart, checkout, and paid-order events when the WordPress Consent API allows marketing measurement. The OpenAI SDK may also process supported matching information it detects in website forms in the browser. See Privacy for details.
 
 = Is the feed URL public? =
 
@@ -55,6 +61,12 @@ OpenAI must be able to fetch the URL without signing in. The address contains a 
 = How often does the feed update? =
 
 The plugin regenerates the complete CSV file daily with WP-Cron. A manual regeneration button is also available.
+
+= Does the plugin support the OpenAI Ads Pixel? =
+
+The Pixel is disabled by default. When enabled, the plugin sends page and product views, cart additions, checkout starts, and paid order events only when the WordPress Consent API allows marketing measurement. A compatible consent management plugin must be installed and configured.
+
+To count paid orders as campaign conversions, create a conversion event in OpenAI Ads using this data source and the `order_created` event, then attach that conversion to your campaign.
 
 = Does this plugin manage campaigns or budgets? =
 
@@ -66,11 +78,19 @@ Email hello@syntropicsignal.ai.
 
 == Privacy ==
 
-The plugin stores the generated product CSV under the WordPress uploads directory at an unguessable URL. Anyone with that URL can read the product data in the file. No customer, order, payment, or checkout data is included.
+The plugin stores the generated product CSV under the WordPress uploads directory at an unguessable URL. Anyone with that URL can read the product data in the file. The product feed does not contain customer details or order data.
+
+When enabled, the OpenAI Ads Pixel sends page and product identifiers, cart item identifiers and quantities, checkout events, and totals and product items from paid orders when marketing measurement is allowed. The OpenAI Pixel SDK may also process supported matching information it detects in website forms in the browser. Configure your privacy notice and consent management plugin before enabling the Pixel.
 
 OpenAI retrieves the file after the store owner adds its Hosted URL in OpenAI Ads. That retrieval is governed by the store owner's agreement with OpenAI.
 
 == Changelog ==
+
+= 1.1.0 =
+* Add optional category filtering, including subcategories.
+* Add an optional OpenAI Ads Pixel with marketing consent checks and paid-order events.
+* Export product color, size, material, and store country when available.
+* Add Polish Pixel settings and conversion setup guidance.
 
 = 1.0.1 =
 * Add Polish (pl_PL) localization for the WooCommerce administration screen.

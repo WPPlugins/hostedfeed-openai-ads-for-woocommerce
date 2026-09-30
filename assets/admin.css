@@ -204,3 +204,18 @@
 		flex-direction: column;
 	}
 }
+.pf-oai-ads-category-list,
+.pf-oai-ads-category-list ul {
+	list-style: none;
+	margin: 0;
+	padding-left: 1.25rem;
+}
+
+.pf-oai-ads-category-list {
+	max-height: 22rem;
+	overflow: auto;
+}
+
+.pf-oai-ads-category-list > li {
+	margin: 0.35rem 0;
+}

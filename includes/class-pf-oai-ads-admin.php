@@ -1,9 +1,4 @@
 <?php
-/**
- * WooCommerce administration screen.
- *
- * @package ProductFeedForOpenAIAds
- */
 
 defined( 'ABSPATH' ) || exit;
 
@@ -11,8 +6,8 @@ final class PF_OAI_Ads_Admin {
 	const PAGE_SLUG   = 'hostedfeed-openai-ads-for-woocommerce';
 	const SUPPORT_URL = 'mailto:hello@syntropicsignal.ai';
 	const ADS_URL     = 'https://ads.openai.com/';
+	const MESSAGE_KEY = 'pf_oai_ads_message_';
 
-	/** @var PF_OAI_Ads_Plugin */
 	private $plugin;
 
 	public function __construct( PF_OAI_Ads_Plugin $plugin ) {
@@ -26,6 +21,8 @@ final class PF_OAI_Ads_Admin {
 		add_filter( 'plugin_action_links_' . plugin_basename( PF_OAI_ADS_FILE ), array( $this, 'plugin_action_links' ) );
 		add_action( 'admin_post_pf_oai_ads_generate', array( $this, 'handle_generate' ) );
 		add_action( 'admin_post_pf_oai_ads_rotate', array( $this, 'handle_rotate' ) );
+		add_action( 'admin_post_pf_oai_ads_categories', array( $this, 'handle_categories' ) );
+		add_action( 'admin_post_pf_oai_ads_pixel', array( $this, 'handle_pixel' ) );
 	}
 
 	public function add_menu() {
@@ -82,9 +79,10 @@ final class PF_OAI_Ads_Admin {
 			wp_die( esc_html__( 'You do not have permission to manage this feed.', 'hostedfeed-openai-ads-for-woocommerce' ) );
 		}
 
-		$status = $this->plugin->get_status();
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$message = isset( $_GET['pf_oai_ads_message'] ) ? sanitize_key( wp_unslash( $_GET['pf_oai_ads_message'] ) ) : '';
+		$status     = $this->plugin->get_status();
+		$message_key = self::MESSAGE_KEY . get_current_user_id();
+		$message     = get_transient( $message_key );
+		delete_transient( $message_key );
 		?>
 		<div class="wrap pf-oai-ads-wrap">
 			<header class="pf-oai-ads-header">
@@ -102,6 +100,9 @@ final class PF_OAI_Ads_Admin {
 			<?php else : ?>
 				<?php $this->render_setup(); ?>
 			<?php endif; ?>
+
+			<?php $this->render_categories(); ?>
+			<?php $this->render_pixel_settings(); ?>
 		</div>
 		<?php
 	}
@@ -116,6 +117,41 @@ final class PF_OAI_Ads_Admin {
 		$this->authorize_action( 'pf_oai_ads_rotate' );
 		$result = $this->plugin->rotate_feed_url();
 		$this->redirect( is_wp_error( $result ) ? 'error' : 'rotated' );
+	}
+
+	public function handle_categories() {
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
+			wp_die( esc_html__( 'You do not have permission to manage this feed.', 'hostedfeed-openai-ads-for-woocommerce' ) );
+		}
+		check_admin_referer( 'pf_oai_ads_categories' );
+		$category_ids = isset( $_POST['category_ids'] ) && is_array( $_POST['category_ids'] )
+			? array_map( 'absint', wp_unslash( $_POST['category_ids'] ) )
+			: array();
+		$this->plugin->save_category_ids( $category_ids );
+
+		if ( $this->plugin->has_feed() ) {
+			$result = $this->plugin->generate_feed();
+			$this->redirect( is_wp_error( $result ) ? 'error' : 'categories_saved' );
+		}
+
+		$this->redirect( 'categories_saved' );
+	}
+
+	public function handle_pixel() {
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
+			wp_die( esc_html__( 'You do not have permission to manage this feed.', 'hostedfeed-openai-ads-for-woocommerce' ) );
+		}
+		check_admin_referer( 'pf_oai_ads_pixel' );
+
+		$current  = $this->plugin->get_pixel_settings();
+		$enabled  = isset( $_POST['enabled'] );
+		$pixel_id = isset( $_POST['pixel_id'] ) ? trim( sanitize_text_field( wp_unslash( $_POST['pixel_id'] ) ) ) : '';
+		if ( $enabled && ( '' === $pixel_id || ! preg_match( '/^[A-Za-z0-9_-]{1,128}$/', $pixel_id ) ) ) {
+			$this->redirect( 'pixel_invalid' );
+		}
+
+		$this->plugin->save_pixel_settings( $enabled, $enabled ? $pixel_id : $current['pixel_id'] );
+		$this->redirect( 'pixel_saved' );
 	}
 
 	private function render_setup() {
@@ -185,11 +221,99 @@ final class PF_OAI_Ads_Admin {
 		<?php
 	}
 
+	private function render_categories() {
+		$terms = get_terms(
+			array(
+				'taxonomy'   => 'product_cat',
+				'hide_empty' => false,
+				'orderby'    => 'name',
+				'order'      => 'ASC',
+			)
+		);
+		$selected = $this->plugin->get_category_ids();
+		$children = array();
+
+		if ( ! is_wp_error( $terms ) ) {
+			foreach ( $terms as $term ) {
+				$parent = absint( $term->parent );
+				if ( ! isset( $children[ $parent ] ) ) {
+					$children[ $parent ] = array();
+				}
+				$children[ $parent ][] = $term;
+			}
+		}
+		?>
+		<section class="pf-oai-ads-panel pf-oai-ads-secondary">
+			<h2><?php esc_html_e( 'Choose product categories', 'hostedfeed-openai-ads-for-woocommerce' ); ?></h2>
+			<p><?php esc_html_e( 'Leave every category unchecked to include all eligible products. Selecting a category also includes its subcategories.', 'hostedfeed-openai-ads-for-woocommerce' ); ?></p>
+			<form action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
+				<input type="hidden" name="action" value="pf_oai_ads_categories">
+				<?php wp_nonce_field( 'pf_oai_ads_categories' ); ?>
+				<?php if ( is_wp_error( $terms ) ) : ?>
+					<p><?php esc_html_e( 'Product categories could not be loaded.', 'hostedfeed-openai-ads-for-woocommerce' ); ?></p>
+				<?php elseif ( empty( $terms ) ) : ?>
+					<p><?php esc_html_e( 'This store does not have any product categories yet.', 'hostedfeed-openai-ads-for-woocommerce' ); ?></p>
+				<?php else : ?>
+					<ul class="pf-oai-ads-category-list">
+						<?php $this->render_category_terms( $children, 0, $selected ); ?>
+					</ul>
+				<?php endif; ?>
+				<p><button class="button button-secondary" type="submit"><?php esc_html_e( 'Save categories', 'hostedfeed-openai-ads-for-woocommerce' ); ?></button></p>
+			</form>
+		</section>
+		<?php
+	}
+
+	private function render_category_terms( array $children, $parent_id, array $selected ) {
+		if ( empty( $children[ $parent_id ] ) ) {
+			return;
+		}
+
+		foreach ( $children[ $parent_id ] as $term ) {
+			?>
+			<li>
+				<label><input type="checkbox" name="category_ids[]" value="<?php echo esc_attr( $term->term_id ); ?>" <?php checked( in_array( absint( $term->term_id ), $selected, true ) ); ?>> <?php echo esc_html( $term->name ); ?></label>
+				<?php if ( ! empty( $children[ $term->term_id ] ) ) : ?>
+					<ul><?php $this->render_category_terms( $children, $term->term_id, $selected ); ?></ul>
+				<?php endif; ?>
+			</li>
+			<?php
+		}
+	}
+
+	private function render_pixel_settings() {
+		$settings = $this->plugin->get_pixel_settings();
+		?>
+		<section class="pf-oai-ads-panel pf-oai-ads-secondary">
+			<h2><?php esc_html_e( 'OpenAI Ads Pixel', 'hostedfeed-openai-ads-for-woocommerce' ); ?></h2>
+			<p><?php esc_html_e( 'Measure product views, cart additions, checkout starts, and paid orders. The Pixel follows the marketing category in the WordPress Consent API.', 'hostedfeed-openai-ads-for-woocommerce' ); ?></p>
+			<p><?php esc_html_e( 'To count paid orders as campaign conversions, create a conversion event in OpenAI Ads using this data source and the order_created event, then attach that conversion to your campaign.', 'hostedfeed-openai-ads-for-woocommerce' ); ?></p>
+			<form action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
+				<input type="hidden" name="action" value="pf_oai_ads_pixel">
+				<?php wp_nonce_field( 'pf_oai_ads_pixel' ); ?>
+				<p>
+					<label for="pf-oai-ads-pixel-id"><?php esc_html_e( 'Pixel ID', 'hostedfeed-openai-ads-for-woocommerce' ); ?></label>
+					<input id="pf-oai-ads-pixel-id" class="regular-text" type="text" name="pixel_id" value="<?php echo esc_attr( $settings['pixel_id'] ); ?>" maxlength="128" autocomplete="off">
+				</p>
+				<p><label><input type="checkbox" name="enabled" value="1" <?php checked( $settings['enabled'] ); ?>> <?php esc_html_e( 'Enable OpenAI Ads Pixel', 'hostedfeed-openai-ads-for-woocommerce' ); ?></label></p>
+				<p><?php esc_html_e( 'Use a consent management plugin that supports the WordPress Consent API to configure marketing consent.', 'hostedfeed-openai-ads-for-woocommerce' ); ?></p>
+				<p><button class="button button-secondary" type="submit"><?php esc_html_e( 'Save Pixel settings', 'hostedfeed-openai-ads-for-woocommerce' ); ?></button></p>
+			</form>
+		</section>
+		<?php
+	}
+
 	private function render_message( $message, array $status ) {
 		$messages = array(
-			'generated' => array( 'success', __( 'The product feed was generated.', 'hostedfeed-openai-ads-for-woocommerce' ) ),
-			'rotated'   => array( 'success', __( 'A new feed URL was generated and the old file was removed.', 'hostedfeed-openai-ads-for-woocommerce' ) ),
+			'generated'       => array( 'success', __( 'The product feed was generated.', 'hostedfeed-openai-ads-for-woocommerce' ) ),
+			'rotated'         => array( 'success', __( 'A new feed URL was generated and the old file was removed.', 'hostedfeed-openai-ads-for-woocommerce' ) ),
+			'categories_saved' => array( 'success', __( 'Product category selection was saved.', 'hostedfeed-openai-ads-for-woocommerce' ) ),
+			'pixel_saved'       => array( 'success', __( 'Pixel settings were saved.', 'hostedfeed-openai-ads-for-woocommerce' ) ),
 		);
+
+		if ( 'pixel_invalid' === $message ) {
+			$messages['pixel_invalid'] = array( 'error', __( 'Enter a valid Pixel ID before enabling the Pixel.', 'hostedfeed-openai-ads-for-woocommerce' ) );
+		}
 
 		if ( 'error' === $message ) {
 			$text              = ! empty( $status['last_error'] ) ? $status['last_error'] : __( 'The feed could not be generated.', 'hostedfeed-openai-ads-for-woocommerce' );
@@ -234,14 +358,8 @@ final class PF_OAI_Ads_Admin {
 	}
 
 	private function redirect( $message ) {
-		$url = add_query_arg(
-			array(
-				'page'               => self::PAGE_SLUG,
-				'pf_oai_ads_message' => sanitize_key( $message ),
-			),
-			admin_url( 'admin.php' )
-		);
-		wp_safe_redirect( $url );
+		set_transient( self::MESSAGE_KEY . get_current_user_id(), sanitize_key( $message ), MINUTE_IN_SECONDS );
+		wp_safe_redirect( add_query_arg( 'page', self::PAGE_SLUG, admin_url( 'admin.php' ) ) );
 		exit;
 	}
 

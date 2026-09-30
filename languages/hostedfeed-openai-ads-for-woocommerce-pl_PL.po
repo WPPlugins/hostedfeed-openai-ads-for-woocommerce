@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: HostedFeed 1.0.1\n"
+"Project-Id-Version: HostedFeed 1.1.0\n"
 "Report-Msgid-Bugs-To: hello@syntropicsignal.ai\n"
 "POT-Creation-Date: 2026-09-26 19:07+0200\n"
 "PO-Revision-Date: 2026-09-26 19:07+0200\n"
@@ -155,3 +155,48 @@ msgstr "Nie udało się zapisać pliku produktowego."
 
 msgid "WooCommerce must be active to generate the feed."
 msgstr "Aby utworzyć plik produktowy, WooCommerce musi być aktywne."
+
+msgid "Choose product categories"
+msgstr "Wybierz kategorie produktów"
+
+msgid "Leave every category unchecked to include all eligible products. Selecting a category also includes its subcategories."
+msgstr "Pozostaw wszystkie kategorie niezaznaczone, aby uwzględnić wszystkie kwalifikujące się produkty. Wybranie kategorii uwzględnia również jej podkategorie."
+
+msgid "Product categories could not be loaded."
+msgstr "Nie udało się wczytać kategorii produktów."
+
+msgid "This store does not have any product categories yet."
+msgstr "Ten sklep nie ma jeszcze kategorii produktów."
+
+msgid "Save categories"
+msgstr "Zapisz kategorie"
+
+msgid "Product category selection was saved."
+msgstr "Zapisano wybór kategorii produktów."
+
+msgid "OpenAI Ads Pixel"
+msgstr "Piksel OpenAI Ads"
+
+msgid "Measure product views, cart additions, checkout starts, and paid orders. The Pixel follows the marketing category in the WordPress Consent API."
+msgstr "Mierz wyświetlenia produktów, dodania do koszyka, rozpoczęcia zamówienia i opłacone zamówienia. Piksel stosuje się do kategorii marketing w WordPress Consent API."
+
+msgid "Pixel ID"
+msgstr "ID piksela"
+
+msgid "Enable OpenAI Ads Pixel"
+msgstr "Włącz piksel OpenAI Ads"
+
+msgid "Use a consent management plugin that supports the WordPress Consent API to configure marketing consent."
+msgstr "Użyj wtyczki do zarządzania zgodami obsługującej WordPress Consent API, aby skonfigurować zgodę marketingową."
+
+msgid "Save Pixel settings"
+msgstr "Zapisz ustawienia piksela"
+
+msgid "Pixel settings were saved."
+msgstr "Zapisano ustawienia piksela."
+
+msgid "Enter a valid Pixel ID before enabling the Pixel."
+msgstr "Wprowadź prawidłowe ID piksela, aby go włączyć."
+
+msgid "To count paid orders as campaign conversions, create a conversion event in OpenAI Ads using this data source and the order_created event, then attach that conversion to your campaign."
+msgstr "Aby liczyć opłacone zamówienia jako konwersje kampanii, utwórz zdarzenie konwersji w OpenAI Ads dla tego źródła danych i zdarzenia order_created, a następnie przypisz konwersję do kampanii."
