@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name: HostedFeed – Product Feed for OpenAI Ads for WooCommerce
+ * Plugin Name: OpenAI Ads and ChatGPT Ads for WooCommerce – HostedFeed
  * Plugin URI: https://syntropicsignal.ai/hostedfeed-openai-ads-for-woocommerce/
- * Description: Generates an automatically updated WooCommerce product feed for OpenAI Ads.
- * Version: 1.1.0
+ * Description: Connect WooCommerce to OpenAI Ads and ChatGPT Ads with a daily product feed.
+ * Version: 1.1.1
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PF_OAI_ADS_VERSION', '1.1.0' );
+define( 'PF_OAI_ADS_VERSION', '1.1.1' );
 define( 'PF_OAI_ADS_PLUGIN_LOCALE_FILTER', 'plugin_locale' );
 define( 'PF_OAI_ADS_FILE', __FILE__ );
 define( 'PF_OAI_ADS_DIR', plugin_dir_path( __FILE__ ) );

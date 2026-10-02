@@ -159,6 +159,24 @@ msgstr "Aby utworzyć plik produktowy, WooCommerce musi być aktywne."
 msgid "Choose product categories"
 msgstr "Wybierz kategorie produktów"
 
+msgid "Search product categories"
+msgstr "Wyszukaj kategorie produktów"
+
+msgid "Search categories…"
+msgstr "Szukaj kategorii…"
+
+msgid "Selected categories"
+msgstr "Wybrane kategorie"
+
+msgid "Includes subcategories"
+msgstr "Obejmuje podkategorie"
+
+msgid "No matching categories."
+msgstr "Nie znaleziono pasujących kategorii."
+
+msgid "Remove category"
+msgstr "Usuń kategorię"
+
 msgid "Leave every category unchecked to include all eligible products. Selecting a category also includes its subcategories."
 msgstr "Pozostaw wszystkie kategorie niezaznaczone, aby uwzględnić wszystkie kwalifikujące się produkty. Wybranie kategorii uwzględnia również jej podkategorie."
 
@@ -177,17 +195,14 @@ msgstr "Zapisano wybór kategorii produktów."
 msgid "OpenAI Ads Pixel"
 msgstr "Piksel OpenAI Ads"
 
-msgid "Measure product views, cart additions, checkout starts, and paid orders. The Pixel follows the marketing category in the WordPress Consent API."
-msgstr "Mierz wyświetlenia produktów, dodania do koszyka, rozpoczęcia zamówienia i opłacone zamówienia. Piksel stosuje się do kategorii marketing w WordPress Consent API."
+msgid "The Pixel follows marketing consent set in the WordPress Consent API."
+msgstr "Piksel respektuje zgodę marketingową ustawioną w WordPress Consent API."
 
 msgid "Pixel ID"
 msgstr "ID piksela"
 
 msgid "Enable OpenAI Ads Pixel"
 msgstr "Włącz piksel OpenAI Ads"
-
-msgid "Use a consent management plugin that supports the WordPress Consent API to configure marketing consent."
-msgstr "Użyj wtyczki do zarządzania zgodami obsługującej WordPress Consent API, aby skonfigurować zgodę marketingową."
 
 msgid "Save Pixel settings"
 msgstr "Zapisz ustawienia piksela"
@@ -197,6 +212,3 @@ msgstr "Zapisano ustawienia piksela."
 
 msgid "Enter a valid Pixel ID before enabling the Pixel."
 msgstr "Wprowadź prawidłowe ID piksela, aby go włączyć."
-
-msgid "To count paid orders as campaign conversions, create a conversion event in OpenAI Ads using this data source and the order_created event, then attach that conversion to your campaign."
-msgstr "Aby liczyć opłacone zamówienia jako konwersje kampanii, utwórz zdarzenie konwersji w OpenAI Ads dla tego źródła danych i zdarzenia order_created, a następnie przypisz konwersję do kampanii."

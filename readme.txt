@@ -1,22 +1,37 @@
-=== HostedFeed – Product Feed for OpenAI Ads for WooCommerce ===
+=== OpenAI Ads and ChatGPT Ads for WooCommerce – HostedFeed ===
 Contributors: syntropicsignal
 Tags: woocommerce, product feed, openai ads, chatgpt ads, catalog
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Generate and automatically refresh a hosted WooCommerce product feed for ChatGPT Ads (OpenAI Ads).
+WooCommerce product feed for OpenAI Ads and ChatGPT Ads. Daily catalog sync, feed status, and a Hosted URL.
 
 == Description ==
 
-HostedFeed converts published WooCommerce simple products and variations into a CSV product feed for ChatGPT Ads, also known as OpenAI Ads. The feed is hosted in the store's WordPress uploads directory at an unguessable URL.
+== Integrate WooCommerce with OpenAI Ads and ChatGPT Ads ==
 
-Generate the feed once, copy its Hosted URL into OpenAI Ads, and keep WP-Cron running. The plugin refreshes the complete file every day and provides a manual update button.
+Connect your WooCommerce product catalog to OpenAI Ads and ChatGPT Ads. HostedFeed prepares a product feed with prices and stock availability, updates it daily, and provides a Hosted URL. Add the URL as a product source in OpenAI Ads and use your catalog in ChatGPT Ads campaigns.
 
-The product feed is generated and hosted in the store's WordPress installation. It does not require an API key or an external feed synchronization service. The optional OpenAI Ads Pixel uses OpenAI's browser SDK and sends events when the WordPress Consent API allows marketing measurement.
+The plugin creates a CSV feed from published simple WooCommerce products and variations. The feed includes product titles, descriptions, prices, availability, images, and brand data. Choose which product categories to include. WooCommerce settings show the number of products in the catalog, items included in the feed, and excluded items.
+
+OpenAI Ads manages catalog processing and campaign reporting. Product requirements and final product acceptance depend on OpenAI Ads.
+
+== What the WooCommerce integration provides ==
+
+* A WooCommerce product feed for OpenAI Ads and ChatGPT Ads with prices and stock availability.
+* Daily catalog updates and manual feed regeneration.
+* Product category selection and counts for items included in or excluded from the feed.
+* A Hosted URL for adding the product catalog in OpenAI Ads, without manual CSV exports or an API key.
+
+== Optional OpenAI Ads Pixel ==
+
+The optional Pixel measures page and product views, cart additions, checkout starts, and paid orders when the WordPress Consent API permits marketing measurement. To measure campaign conversions, create an OpenAI Ads conversion event for `order_created` and assign it to a campaign.
+
+HostedFeed does not manage campaigns or budgets. Feed generation runs in WordPress and does not require an API key or an external feed synchronization service.
 
 This is an independent integration and is not affiliated with, endorsed by, or sponsored by OpenAI. OpenAI is a trademark of OpenAI, L.L.C. WooCommerce is a trademark of Automattic Inc.
 
@@ -85,6 +100,9 @@ When enabled, the OpenAI Ads Pixel sends page and product identifiers, cart item
 OpenAI retrieves the file after the store owner adds its Hosted URL in OpenAI Ads. That retrieval is governed by the store owner's agreement with OpenAI.
 
 == Changelog ==
+
+= 1.1.1 =
+* Improve the WooCommerce settings screen and product category selection layout.
 
 = 1.1.0 =
 * Add optional category filtering, including subcategories.

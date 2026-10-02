@@ -219,6 +219,24 @@ msgstr ""
 msgid "Choose product categories"
 msgstr ""
 
+msgid "Search product categories"
+msgstr ""
+
+msgid "Search categories…"
+msgstr ""
+
+msgid "Selected categories"
+msgstr ""
+
+msgid "Includes subcategories"
+msgstr ""
+
+msgid "No matching categories."
+msgstr ""
+
+msgid "Remove category"
+msgstr ""
+
 msgid "Leave every category unchecked to include all eligible products. Selecting a category also includes its subcategories."
 msgstr ""
 
@@ -237,16 +255,13 @@ msgstr ""
 msgid "OpenAI Ads Pixel"
 msgstr ""
 
-msgid "Measure product views, cart additions, checkout starts, and paid orders. The Pixel follows the marketing category in the WordPress Consent API."
+msgid "The Pixel follows marketing consent set in the WordPress Consent API."
 msgstr ""
 
 msgid "Pixel ID"
 msgstr ""
 
 msgid "Enable OpenAI Ads Pixel"
-msgstr ""
-
-msgid "Use a consent management plugin that supports the WordPress Consent API to configure marketing consent."
 msgstr ""
 
 msgid "Save Pixel settings"
@@ -256,7 +271,4 @@ msgid "Pixel settings were saved."
 msgstr ""
 
 msgid "Enter a valid Pixel ID before enabling the Pixel."
-msgstr ""
-
-msgid "To count paid orders as campaign conversions, create a conversion event in OpenAI Ads using this data source and the order_created event, then attach that conversion to your campaign."
 msgstr ""
