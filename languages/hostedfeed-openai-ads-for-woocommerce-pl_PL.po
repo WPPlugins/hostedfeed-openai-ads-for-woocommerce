@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: HostedFeed 1.1.0\n"
+"Project-Id-Version: HostedFeed 1.3.0\n"
 "Report-Msgid-Bugs-To: hello@syntropicsignal.ai\n"
-"POT-Creation-Date: 2026-09-26 19:07+0200\n"
-"PO-Revision-Date: 2026-09-26 19:07+0200\n"
+"POT-Creation-Date: 2026-11-25 10:00+0100\n"
+"PO-Revision-Date: 2026-11-25 10:00+0100\n"
 "Last-Translator: Syntropic <hello@syntropicsignal.ai>\n"
 "Language-Team: Polish\n"
 "Language: pl_PL\n"
@@ -12,238 +12,1165 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 
-msgid "OpenAI Ads Product Feed"
-msgstr "Plik produktowy OpenAI Ads"
+#: plugin/includes/class-pf-oai-ads-admin.php:40
+msgid "OpenAI Ads and ChatGPT Ads for WooCommerce"
+msgstr "OpenAI Ads i ChatGPT Ads dla WooCommerce"
 
-msgid "OpenAI Ads Feed"
-msgstr "Plik produktowy OpenAI Ads"
+#: plugin/includes/class-pf-oai-ads-admin.php:46
+msgid "OpenAI Ads and ChatGPT Ads – HostedFeed"
+msgstr "OpenAI Ads i ChatGPT Ads – HostedFeed"
 
+#: plugin/includes/class-pf-oai-ads-admin.php:47 plugin/includes/class-pf-oai-ads-admin.php:915
+msgid "OpenAI Ads"
+msgstr "OpenAI Ads"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:93
+msgid "Opening a test page of the store. If you see the consent banner, give marketing consent in this test session only."
+msgstr "Otwieramy testową stronę sklepu. Jeśli zobaczysz baner zgody, udziel zgody marketingowej tylko w tej sesji testowej."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:94
+msgid "Waiting for the test result…"
+msgstr "Czekam na wynik testu…"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:95
+msgid "Page test finished."
+msgstr "Test strony zakończony."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:96
+msgid "The result could not be read. Refresh this screen and run the test again."
+msgstr "Nie udało się odczytać wyniku. Odśwież ten ekran i uruchom test ponownie."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:97
+msgid "No answer. Check that the Pixel script loads in the store and is not blocked."
+msgstr "Brak odpowiedzi. Sprawdź, czy skrypt Pixela ładuje się w sklepie i nie jest blokowany."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:98
+msgid "No marketing consent. The Pixel paused measurement. Give consent and run the test again."
+msgstr "Brak zgody marketingowej. Pixel wstrzymał pomiar. Udziel zgody i ponów test."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:99
+msgid "Marketing consent withdrawn. The Pixel paused measurement."
+msgstr "Zgoda marketingowa wycofana. Pixel wstrzymał pomiar."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:100
+msgid "Incomplete result. Run the test again or check consent and script blocking."
+msgstr "Brak pełnego wyniku. Ponów test lub sprawdź zgodę i blokady skryptów."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:101
+msgid "This browser cannot create a secure test token. Use a current browser."
+msgstr "Ta przeglądarka nie obsługuje bezpiecznego tokenu testowego. Użyj aktualnej wersji przeglądarki."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:103
+msgid "The Pixel code started in this browser."
+msgstr "Kod Pixela uruchomił się w tej przeglądarce."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:104
+msgid "The WordPress Consent API is not available in the store. The Pixel does not measure; install a consent plugin that supports it."
+msgstr "W sklepie nie działa WordPress Consent API. Pixel nie mierzy; zainstaluj wtyczkę zgód, która je obsługuje."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:105
+msgid "No consent plugin set the consent type in the WordPress Consent API. The Pixel does not measure; install a consent banner that supports the WordPress Consent API."
+msgstr "Żadna wtyczka zgód nie ustawiła typu zgody w WordPress Consent API. Pixel nie mierzy; zainstaluj baner zgód obsługujący WordPress Consent API."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:106
+msgid "Marketing consent was not given. This is normal; the Pixel did not start measuring. In the test session you can give consent on the banner."
+msgstr "Zgoda marketingowa nie została udzielona. To normalny stan; Pixel nie uruchomił pomiaru. W sesji testowej możesz udzielić zgody na banerze."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:107
+msgid "Marketing consent is active in this browser."
+msgstr "Zgoda marketingowa jest aktywna w tej przeglądarce."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:108
+msgid "Marketing consent was withdrawn. The Pixel stopped measuring."
+msgstr "Zgoda marketingowa została wycofana. Pixel wstrzymał dalszy pomiar."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:109
+msgid "The browser started loading the OpenAI library."
+msgstr "Przeglądarka rozpoczęła ładowanie biblioteki OpenAI."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:110
+msgid "The OpenAI library loaded. This does not confirm that an event was received."
+msgstr "Biblioteka OpenAI załadowała się. Nie potwierdza to odbioru zdarzenia."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:111
+msgid "The OpenAI library did not load, for example because of a script blocker. The store forwards the events instead."
+msgstr "Biblioteka OpenAI nie załadowała się, np. przez blokadę skryptów. Zdarzenia przekazuje wtedy sklep."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:112
+msgid "Another integration already runs this Pixel ID. The plugin stands down so events are not counted twice."
+msgstr "Inna integracja już używa tego ID piksela. Wtyczka ustępuje, aby zdarzenia nie liczyły się podwójnie."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:113
+msgid "The Pixel measured the page view. The call may still be queued; it does not confirm receipt by OpenAI Ads."
+msgstr "Pixel zmierzył wyświetlenie strony. Wywołanie może być jeszcze w kolejce; nie potwierdza odbioru przez OpenAI Ads."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:114
+msgid "The page view went to the store, which forwards it to OpenAI Ads."
+msgstr "Wyświetlenie strony trafiło do sklepu, który przekazuje je do OpenAI Ads."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:122
 msgid "Copied"
 msgstr "Skopiowano"
 
-msgid "Copy URL"
-msgstr "Kopiuj adres URL"
+#: plugin/includes/class-pf-oai-ads-admin.php:123 plugin/includes/class-pf-oai-ads-admin.php:580 plugin/includes/class-pf-oai-ads-admin.php:629
+msgid "Copy"
+msgstr "Kopiuj"
 
-msgid "Settings"
-msgstr "Ustawienia"
+#: plugin/includes/class-pf-oai-ads-admin.php:124
+msgid "Processing…"
+msgstr "Przetwarzanie…"
 
-msgid "HostedFeed requires WooCommerce to be installed and active."
-msgstr "HostedFeed wymaga zainstalowanego i aktywnego WooCommerce."
-
-msgid "You do not have permission to manage this feed."
-msgstr "Nie masz uprawnień do zarządzania tym plikiem produktowym."
-
-msgid "HostedFeed – Product Feed for OpenAI Ads"
-msgstr "HostedFeed – plik produktowy dla OpenAI Ads"
-
-msgid "Generate a hosted WooCommerce product feed and keep it current automatically."
-msgstr "Utwórz plik produktowy WooCommerce dostępny pod adresem URL i aktualizuj go automatycznie."
-
-msgid "Setup"
-msgstr "Konfiguracja"
-
-msgid "Create your hosted product feed"
-msgstr "Utwórz plik produktowy dostępny pod adresem URL"
-
-msgid "Not generated"
-msgstr "Nieutworzony"
-
-msgid "Generate the feed"
-msgstr "Utwórz plik produktowy"
-
-msgid "The plugin creates a CSV file from published WooCommerce products and variations."
-msgstr "Wtyczka utworzy plik CSV z opublikowanych produktów WooCommerce i ich wariantów."
-
-msgid "Copy the hosted URL"
-msgstr "Skopiuj adres URL pliku"
-
-msgid "The URL stays the same while the file is refreshed every day."
-msgstr "Adres URL pozostaje taki sam, a plik jest aktualizowany codziennie."
-
-msgid "Add it in OpenAI Ads"
-msgstr "Dodaj go w OpenAI Ads"
-
-msgid "Create a feed using Hosted URL and paste the URL from this page."
-msgstr "Utwórz plik produktowy z użyciem opcji Hosted URL i wklej adres z tej strony."
-
-msgid "Generate product feed"
-msgstr "Utwórz plik produktowy"
-
-msgid "Hosted product feed"
-msgstr "Plik produktowy dostępny pod adresem URL"
-
-msgid "The latest update failed"
-msgstr "Ostatnia aktualizacja nie powiodła się"
-
-msgid "Your feed is ready"
-msgstr "Plik produktowy jest gotowy"
-
-msgid "Needs attention"
-msgstr "Wymaga uwagi"
-
-msgid "Available"
-msgstr "Dostępny"
-
-msgid "Hosted URL"
-msgstr "Adres URL pliku"
-
-msgid "Add this address as a Hosted URL feed in OpenAI Ads. Treat the URL as private and rotate it if it is shared accidentally."
-msgstr "Dodaj ten adres w OpenAI Ads jako plik Hosted URL. Traktuj go jako poufny i zmień, jeśli zostanie przypadkowo udostępniony."
-
-msgid "Last generated"
-msgstr "Ostatnio utworzono"
-
-msgid "Next scheduled update"
-msgstr "Następna zaplanowana aktualizacja"
-
-msgid "WooCommerce items"
-msgstr "Produkty WooCommerce"
-
-msgid "Included in feed"
-msgstr "Uwzględnione w pliku"
-
-msgid "Excluded"
-msgstr "Pominięte"
-
-msgid "Regenerate now"
-msgstr "Utwórz ponownie"
-
-msgid "Open OpenAI Ads"
-msgstr "Otwórz OpenAI Ads"
-
-msgid "Feed URL"
-msgstr "Adres URL pliku"
-
-msgid "Rotating the URL creates a new address and removes the old feed file. Update the address in OpenAI Ads immediately after rotating it."
-msgstr "Zmiana adresu URL tworzy nowy adres i usuwa poprzedni plik. Po zmianie od razu zaktualizuj adres w OpenAI Ads."
-
-msgid "Rotate feed URL"
-msgstr "Zmień adres URL pliku"
-
-msgid "The product feed was generated."
-msgstr "Plik produktowy został utworzony."
-
-msgid "A new feed URL was generated and the old file was removed."
-msgstr "Utworzono nowy adres URL pliku i usunięto poprzedni plik."
-
-msgid "The feed could not be generated."
-msgstr "Nie udało się utworzyć pliku produktowego."
-
-msgid "Contact support"
-msgstr "Skontaktuj się z pomocą techniczną"
-
-msgid "Rotate the feed URL?"
-msgstr "Czy zmienić adres URL pliku?"
-
-msgid "Not yet"
-msgstr "Jeszcze nie"
-
-msgid "No eligible products could be added to the feed."
-msgstr "Nie można dodać żadnych kwalifikujących się produktów do pliku."
-
-msgid "The feed directory could not be created."
-msgstr "Nie udało się utworzyć katalogu pliku produktowego."
-
-msgid "The temporary feed file could not be created."
-msgstr "Nie udało się utworzyć tymczasowego pliku produktowego."
-
-msgid "The product feed could not be written."
-msgstr "Nie udało się zapisać pliku produktowego."
-
-msgid "WooCommerce must be active to generate the feed."
-msgstr "Aby utworzyć plik produktowy, WooCommerce musi być aktywne."
-
-msgid "Choose product categories"
-msgstr "Wybierz kategorie produktów"
-
-msgid "Search product categories"
-msgstr "Wyszukaj kategorie produktów"
-
-msgid "Search categories…"
-msgstr "Szukaj kategorii…"
-
-msgid "Selected categories"
-msgstr "Wybrane kategorie"
-
-msgid "Includes subcategories"
-msgstr "Obejmuje podkategorie"
-
-msgid "No matching categories."
-msgstr "Nie znaleziono pasujących kategorii."
-
+#: plugin/includes/class-pf-oai-ads-admin.php:125
 msgid "Remove category"
 msgstr "Usuń kategorię"
 
-msgid "Leave every category unchecked to include all eligible products. Selecting a category also includes its subcategories."
-msgstr "Pozostaw wszystkie kategorie niezaznaczone, aby uwzględnić wszystkie kwalifikujące się produkty. Wybranie kategorii uwzględnia również jej podkategorie."
+#: plugin/includes/class-pf-oai-ads-admin.php:134 plugin/includes/class-pf-oai-ads-admin.php:492
+msgid "Settings"
+msgstr "Ustawienia"
 
+#: plugin/includes/class-pf-oai-ads-admin.php:146
+msgid "HostedFeed requires WooCommerce to be installed and active."
+msgstr "HostedFeed wymaga zainstalowanego i aktywnego WooCommerce."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:153 plugin/includes/class-pf-oai-ads-admin.php:1043
+msgid "You do not have permission to manage this feed."
+msgstr "Nie masz uprawnień do zarządzania tym plikiem produktowym."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:164
+msgid "Overview"
+msgstr "Przegląd"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:165 plugin/includes/class-pf-oai-ads-admin.php:417 plugin/includes/class-pf-oai-ads-admin.php:923
+msgid "Feed"
+msgstr "Feed"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:166
+msgid "Categories"
+msgstr "Kategorie"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:167
+msgid "Pixel"
+msgstr "Pixel"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:168 plugin/includes/class-pf-oai-ads-admin.php:908
+msgid "Help"
+msgstr "Pomoc"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:177
+msgid "Daily catalog sync and the OpenAI Ads Pixel"
+msgstr "Codzienna synchronizacja katalogu i Pixel OpenAI Ads"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:181 plugin/includes/class-pf-oai-ads-admin.php:466
+msgid "Pixel on"
+msgstr "Pixel włączony"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:181 plugin/includes/class-pf-oai-ads-admin.php:466
+msgid "Pixel off"
+msgstr "Pixel wyłączony"
+
+#. translators: %s: plugin name.
+#: plugin/includes/class-pf-oai-ads-admin.php:236
+msgid "%s · AI for e-commerce ·"
+msgstr "%s · AI dla e-commerce ·"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:344
+msgid "Not generated"
+msgstr "Nieutworzony"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:346
+msgid "Generate the first file to get the feed address."
+msgstr "Wygeneruj pierwszy plik, aby otrzymać adres feedu."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:348
+msgid "Needs attention"
+msgstr "Wymaga uwagi"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:350
+msgid "The latest update failed. The previous file is still available."
+msgstr "Ostatnia próba nie powiodła się. Poprzedni plik pozostaje dostępny."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:352
+msgid "File ready"
+msgstr "Plik gotowy"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:354
+msgid "The catalog is ready to add as a Hosted URL in OpenAI Ads."
+msgstr "Katalog jest gotowy do podłączenia jako Hosted URL w OpenAI Ads."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:395
+msgid "The latest feed update failed"
+msgstr "Ostatnia aktualizacja feedu nie powiodła się"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:395
+msgid "The feed could not be generated"
+msgstr "Nie udało się wygenerować feedu"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:399
+msgid "The previous file stays available at the feed address."
+msgstr "Poprzedni plik pozostaje dostępny pod adresem feedu."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:420
+msgid "item"
+msgid_plural "items"
+msgstr[0] "pozycja"
+msgstr[1] "pozycje"
+msgstr[2] "pozycji"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:428 plugin/includes/class-pf-oai-ads-admin.php:481
+msgid "Feed address"
+msgstr "Adres feedu"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:432 plugin/includes/class-pf-oai-ads-admin.php:544
+msgid "Items after filter"
+msgstr "Pozycje po filtrze"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:432 plugin/includes/class-pf-oai-ads-admin.php:544
+msgid "Catalog items"
+msgstr "Pozycje katalogu"
+
+#. translators: %s: number of excluded items.
+#: plugin/includes/class-pf-oai-ads-admin.php:437
+msgid "Excluded: %s"
+msgstr "Pominięte: %s"
+
+#. translators: %s: number of products outside the selected categories.
+#: plugin/includes/class-pf-oai-ads-admin.php:443
+msgid "filtered out products: %s"
+msgstr "odfiltrowane produkty: %s"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:448
+msgid "Categories: selected"
+msgstr "Kategorie: wybrane"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:448
+msgid "Categories: all"
+msgstr "Kategorie: wszystkie"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:452 plugin/includes/class-pf-oai-ads-admin.php:539
+msgid "Last update"
+msgstr "Ostatnia aktualizacja"
+
+#. translators: %s: date and time of the next scheduled feed update.
+#: plugin/includes/class-pf-oai-ads-admin.php:457
+msgid "Next: %s"
+msgstr "Kolejna: %s"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:461 plugin/includes/class-pf-oai-ads-admin.php:596
+msgid "Sync now"
+msgstr "Synchronizuj teraz"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:461 plugin/includes/class-pf-oai-ads-admin.php:511
+msgid "Generate now"
+msgstr "Wygeneruj teraz"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:465 plugin/includes/class-pf-oai-ads-admin.php:758
+msgid "Conversion measurement"
+msgstr "Pomiar konwersji"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:467
+msgid "Measures views, the cart and orders after marketing consent."
+msgstr "Mierzy wyświetlenia, koszyk i zamówienia po zgodzie marketingowej."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:467
+msgid "Turn on the Pixel so that OpenAI Ads sees events from the store."
+msgstr "Włącz Pixel, aby OpenAI Ads widziało zdarzenia ze sklepu."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:469
+msgid "Pixel settings"
+msgstr "Ustawienia Pixela"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:475
+msgid "How it works"
+msgstr "Jak to działa"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:475
+msgid "3 steps"
+msgstr "3 kroki"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:478
+msgid "Feed file"
+msgstr "Plik feedu"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:478
+msgid "Store products in the OpenAI Ads format, updated every day."
+msgstr "Produkty sklepu w formacie OpenAI Ads, aktualizowane codziennie."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:485
+msgid "Hosted URL in OpenAI Ads"
+msgstr "Hosted URL w OpenAI Ads"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:485
+msgid "In Feeds choose Create Feed, then Hosted URL, and paste the feed address."
+msgstr "W sekcji Feeds wybierz Create Feed, następnie Hosted URL i wklej adres feedu."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:486 plugin/includes/class-pf-oai-ads-admin.php:590
+msgid "Open OpenAI Ads"
+msgstr "Otwórz OpenAI Ads"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:489
+msgid "Pixel and conversions"
+msgstr "Pixel i konwersje"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:489
+msgid "The Pixel measures store events. Connect the “Order created” conversion to a campaign in OpenAI Ads."
+msgstr "Pixel mierzy zdarzenia sklepu. Konwersję „Utworzenie zamówienia” połącz z kampanią w OpenAI Ads."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:491
+msgid "on"
+msgstr "włączony"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:491
+msgid "off"
+msgstr "wyłączony"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:507 plugin/includes/class-pf-oai-ads-admin.php:526
+msgid "Product catalog"
+msgstr "Katalog produktów"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:508
+msgid "Create the first file"
+msgstr "Utwórz pierwszy plik"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:509
+msgid "The plugin reads published products and variations and checks the required data. In a large catalog this can take a few minutes."
+msgstr "Wtyczka pobiera opublikowane produkty i warianty oraz sprawdza wymagane dane. Przy dużym katalogu może to potrwać kilka minut."
+
+#. translators: %s: number of items in the feed file.
+#: plugin/includes/class-pf-oai-ads-admin.php:530
+msgid "%s item in the file"
+msgid_plural "%s items in the file"
+msgstr[0] "%s pozycja w pliku"
+msgstr[1] "%s pozycje w pliku"
+msgstr[2] "%s pozycji w pliku"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:540
+msgid "Next update"
+msgstr "Kolejna aktualizacja"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:543
+msgid "Catalog details"
+msgstr "Szczegóły katalogu"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:545
+msgid "In the file"
+msgstr "W pliku"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:546
+msgid "Excluded"
+msgstr "Pominięte"
+
+#. translators: %s: number of excluded items.
+#: plugin/includes/class-pf-oai-ads-admin.php:554
+msgid "Excluded items: %s"
+msgstr "Pominięte pozycje: %s"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:560
+msgid "Products or variations without the required data were not added to the file. The other items are available at the feed address."
+msgstr "Produkty lub warianty bez wymaganych danych nie zostały dodane do pliku. Pozostałe pozycje są dostępne pod adresem feedu."
+
+#. translators: %s: number of products outside the selected categories.
+#: plugin/includes/class-pf-oai-ads-admin.php:568
+msgid "Filtered out products: %s"
+msgstr "Odfiltrowane produkty: %s"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:577
+msgid "Copy the OpenAI Ads feed address"
+msgstr "Skopiuj adres feedu OpenAI Ads"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:582
+msgid "This address gives access to the catalog. Do not publish it."
+msgstr "Ten adres daje dostęp do katalogu. Nie publikuj go."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:588
+msgid "Add the Hosted URL in OpenAI Ads"
+msgstr "Dodaj Hosted URL w OpenAI Ads"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:589
+msgid "In Feeds choose Create Feed, then Hosted URL, and paste the address."
+msgstr "W sekcji Feeds wybierz Create Feed, następnie Hosted URL i wklej adres."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:600
+msgid "Feed address security"
+msgstr "Bezpieczeństwo adresu feedu"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:601
+msgid "If the address was shared with the wrong person, generate a new one. After the change, update the addresses in OpenAI Ads and Business Hub."
+msgstr "Jeśli adres został udostępniony niewłaściwej osobie, wygeneruj nowy. Po zmianie zaktualizuj adresy w OpenAI Ads i Business Hub."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:602
+msgid "Change feed address"
+msgstr "Zmień adres feedu"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:602
+msgid "Change the feed address? The ChatGPT Business Hub file address changes too, and both old addresses stop working."
+msgstr "Zmienić adres feedu? Zmieni się też adres pliku ChatGPT Business Hub, a oba stare adresy przestaną działać."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:619
+msgid "Company profile and products in ChatGPT"
+msgstr "Profil firmy i produkty w ChatGPT"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:620 plugin/includes/class-pf-oai-ads-admin.php:952
+msgid "ChatGPT Business Hub"
+msgstr "ChatGPT Business Hub"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:621
+msgid "Business Hub is a separate panel for managing the company profile and the product catalog in ChatGPT. It works independently of OpenAI Ads campaigns."
+msgstr "Business Hub to osobny panel do zarządzania profilem firmy i katalogiem produktów w ChatGPT. Działa niezależnie od kampanii OpenAI Ads."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:622
+msgid "Start in Business Hub"
+msgstr "Rozpocznij w Business Hub"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:624
+msgid "The Business Hub export appears here after the next feed update. It needs the store country set in WooCommerce settings."
+msgstr "Eksport do Business Hub pojawi się tu po najbliższej aktualizacji feedu. Wymaga kraju sklepu ustawionego w WooCommerce."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:626
+msgid "Sign in with a ChatGPT account, add or claim your company profile and complete verification. Then, in the products section, choose the hosted URL (Hosted URL) and paste the address below."
+msgstr "Zaloguj się kontem ChatGPT, dodaj lub przejmij profil swojej firmy i przejdź weryfikację. Następnie w sekcji produktów wybierz hostowany adres URL (Hosted URL) i wklej poniższy adres."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:628
+msgid "ChatGPT Business Hub feed address"
+msgstr "Adres feedu ChatGPT Business Hub"
+
+#. translators: %s: country name.
+#: plugin/includes/class-pf-oai-ads-admin.php:634
+msgid "The same products and prices, with %s as the target country. The export updates with the catalog. The product domain must be verified in the company profile. This address gives access to the catalog. Do not publish it."
+msgstr "Te same produkty i ceny, z krajem docelowym: %s. Eksport aktualizuje się razem z katalogiem. Domena produktów musi być zweryfikowana w profilu firmy. Ten adres daje dostęp do katalogu. Nie publikuj go."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:665
+msgid "Feed settings"
+msgstr "Ustawienia feedu"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:666
+msgid "Product categories"
+msgstr "Kategorie produktów"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:667
+msgid "Currently: all categories."
+msgstr "Aktualnie: wszystkie kategorie."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:667
+msgid "Currently: selected categories."
+msgstr "Aktualnie: wybrane kategorie."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:670
 msgid "Product categories could not be loaded."
 msgstr "Nie udało się wczytać kategorii produktów."
 
+#: plugin/includes/class-pf-oai-ads-admin.php:672
 msgid "This store does not have any product categories yet."
 msgstr "Ten sklep nie ma jeszcze kategorii produktów."
 
-msgid "Save categories"
-msgstr "Zapisz kategorie"
+#: plugin/includes/class-pf-oai-ads-admin.php:674
+msgid "Select the product categories to include in the feed. Selecting a parent category also includes its subcategories. No selection means the whole catalog."
+msgstr "Zaznacz kategorie produktów, które mają trafić do feedu. Wybór kategorii nadrzędnej obejmuje też jej podkategorie. Brak wyboru oznacza cały katalog."
 
-msgid "Product category selection was saved."
-msgstr "Zapisano wybór kategorii produktów."
+#: plugin/includes/class-pf-oai-ads-admin.php:685
+msgid "Selected categories"
+msgstr "Wybrane kategorie"
 
+#: plugin/includes/class-pf-oai-ads-admin.php:689
+msgid "Search product categories"
+msgstr "Wyszukaj kategorie produktów"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:695
+msgid "Search categories…"
+msgstr "Szukaj kategorii…"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:704
+msgid "No matching categories."
+msgstr "Nie znaleziono pasujących kategorii."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:708
+msgid "Save selected"
+msgstr "Zapisz wybrane"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:709
+msgid "Include all"
+msgstr "Uwzględnij wszystkie"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:711
+msgid "Saving and updating the feed…"
+msgstr "Trwa zapisywanie i aktualizacja feedu…"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:744
+msgid "Includes subcategories"
+msgstr "Obejmuje podkategorie"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:759
 msgid "OpenAI Ads Pixel"
 msgstr "Piksel OpenAI Ads"
 
-msgid "The Pixel follows marketing consent set in the WordPress Consent API."
-msgstr "Piksel respektuje zgodę marketingową ustawioną w WordPress Consent API."
+#: plugin/includes/class-pf-oai-ads-admin.php:760
+msgid "Connect the store with OpenAI Ads to measure page and product views, additions to the cart, checkout starts and paid orders."
+msgstr "Połącz sklep z OpenAI Ads, aby mierzyć wyświetlenia stron i produktów, dodanie do koszyka, rozpoczęcie zamówienia i opłacone zamówienia."
 
+#: plugin/includes/class-pf-oai-ads-admin.php:761
+msgid "Measurement uses the official OpenAI library after marketing consent in the WordPress Consent API. Customer data such as e-mail, phone, first and last name is passed as SHA-256 hashes; postal code, city, region and country are passed without hashing. The library stores the __oppref and __obref cookies. When a browser blocks the library, the store forwards the basic events to OpenAI itself, without customer data. Include this measurement in the store’s cookie notice and privacy policy."
+msgstr "Pomiar korzysta z oficjalnej biblioteki OpenAI po zgodzie marketingowej w WordPress Consent API. Dane klienta, takie jak e-mail, telefon, imię i nazwisko, przekazuje jako skróty SHA-256; kod pocztowy, miasto, region i kraj przekazuje bez hashowania. Biblioteka zapisuje cookies __oppref i __obref. Gdy przeglądarka blokuje bibliotekę, podstawowe zdarzenia przekazuje do OpenAI sam sklep, bez danych klienta. Uwzględnij ten pomiar w informacji o cookies i polityce prywatności sklepu."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:767
+msgid "Create a data source in OpenAI Ads"
+msgstr "Utwórz źródło danych w OpenAI Ads"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:768
+msgid "In Conversions click Create → Data source. In “Data source name” enter the store name, for example “My WooCommerce store”. If the store already has a data source, use it."
+msgstr "W Konwersjach kliknij Utwórz → Źródło danych. W polu „Nazwa źródła danych” wpisz nazwę sklepu, np. „Mój sklep WooCommerce”. Jeśli masz już źródło dla tego sklepu, użyj go."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:769 plugin/includes/class-pf-oai-ads-admin.php:847 plugin/includes/class-pf-oai-ads-admin.php:890
+msgid "Open Conversions"
+msgstr "Otwórz Konwersje"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:775
+msgid "Copy the pixel ID"
+msgstr "Skopiuj ID piksela"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:776
+msgid "Copy only the “Pixel ID” of the data source. Do not paste the “Setup code” or a script into WordPress."
+msgstr "Skopiuj samo „ID piksela” z utworzonego źródła danych. Nie wklejaj do WordPressa „Kodu konfiguracji” ani skryptu."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:782
+msgid "Turn on the Pixel in the plugin"
+msgstr "Włącz Pixel we wtyczce"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:783
+msgid "Paste the ID below, turn on the Pixel and save the settings."
+msgstr "Wklej ID poniżej, włącz Pixel i zapisz ustawienia."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:792
 msgid "Pixel ID"
 msgstr "ID piksela"
 
-msgid "Enable OpenAI Ads Pixel"
-msgstr "Włącz piksel OpenAI Ads"
+#: plugin/includes/class-pf-oai-ads-admin.php:794
+msgid "Paste the pixel ID from OpenAI Ads"
+msgstr "Wklej ID piksela z OpenAI Ads"
 
+#: plugin/includes/class-pf-oai-ads-admin.php:799
+msgid "Turn on the Pixel"
+msgstr "Włącz Pixel"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:802
 msgid "Save Pixel settings"
 msgstr "Zapisz ustawienia piksela"
 
-msgid "Pixel settings were saved."
-msgstr "Zapisano ustawienia piksela."
+#: plugin/includes/class-pf-oai-ads-admin.php:805
+msgid "To count orders as conversions in a campaign, create a conversion in OpenAI Ads: choose this data source and the base event “Order created” (order_created), then connect the conversion to a campaign. This is a separate step from turning on the Pixel."
+msgstr "Aby liczyć zamówienia jako konwersje w kampanii, utwórz konwersję w OpenAI Ads: wybierz to źródło danych i zdarzenie bazowe „Utworzenie zamówienia” (order_created), a potem połącz konwersję z kampanią. To osobny krok od włączenia Pixela."
 
-msgid "Enter a valid Pixel ID before enabling the Pixel."
-msgstr "Wprowadź prawidłowe ID piksela, aby go włączyć."
+#: plugin/includes/class-pf-oai-ads-admin.php:809
+msgid "Plugin configuration:"
+msgstr "Konfiguracja we wtyczce:"
 
-#, php-format
+#: plugin/includes/class-pf-oai-ads-admin.php:810
+msgid "The Pixel is on and has a saved ID."
+msgstr "Pixel jest włączony i ma zapisane ID."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:810
+msgid "The Pixel is off. Turn it on and save the settings to start measuring."
+msgstr "Pixel jest wyłączony. Włącz go i zapisz ustawienia, aby uruchomić pomiar."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:813
+msgid "Consent:"
+msgstr "Zgoda:"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:816
+msgid "The WordPress Consent API is active. The Pixel measures after marketing consent."
+msgstr "WordPress Consent API działa. Pixel mierzy po zgodzie marketingowej."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:818
+msgid "The WordPress Consent API is active, but no consent plugin set the consent type on the server. The Pixel measures only once a consent banner connected to the WordPress Consent API sets it; “Check in the store” shows whether it does."
+msgstr "WordPress Consent API działa, ale żadna wtyczka zgód nie ustawiła typu zgody na serwerze. Pixel zacznie mierzyć dopiero, gdy ustawi go baner zgód połączony z WordPress Consent API; „Sprawdź działanie w sklepie” pokaże, czy tak się dzieje."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:820
+msgid "The WordPress Consent API was not found. The Pixel does not measure until a consent plugin that supports it is active."
+msgstr "Nie wykryto WordPress Consent API. Pixel nie mierzy, dopóki nie działa wtyczka zgód, która je obsługuje."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:827
+msgid "Test in the browser"
+msgstr "Test w przeglądarce"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:834
+msgid "Check in the store"
+msgstr "Sprawdź działanie w sklepie"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:836
+msgid "The test opens the store in a new tab. After marketing consent it measures a page view. The plugin does not change consent."
+msgstr "Test otworzy sklep w nowej karcie. Po zgodzie marketingowej zmierzy wyświetlenie strony. Wtyczka nie zmienia zgody."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:841
+msgid "The store test is available after you turn on the Pixel."
+msgstr "Test w sklepie będzie dostępny po włączeniu Pixela."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:845
+msgid "Receipt by OpenAI Ads"
+msgstr "Odbiór przez OpenAI Ads"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:846
+msgid "Confirm receipt in OpenAI Ads Conversions."
+msgstr "Odbiór potwierdź w Konwersjach OpenAI Ads."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:858
+msgid "off."
+msgstr "wyłączona."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:860
+msgid "the key is saved. Sending starts after you turn on the Pixel with a valid ID."
+msgstr "klucz jest zapisany. Wysyłka ruszy po włączeniu Pixela z poprawnym ID."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:862
+msgid "OpenAI Ads rejected the key. Paste a current key and save. Orders from the last seven days will be sent after saving."
+msgstr "OpenAI Ads odrzuciło klucz. Wklej aktualny klucz i zapisz. Zamówienia z ostatnich siedmiu dni zostaną wysłane po zapisie."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:864
+msgid "on."
+msgstr "włączona."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:867
+msgid "Conversions API key saved."
+msgstr "Zapisano klucz Conversions API."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:868
+msgid "Conversions API key removed."
+msgstr "Usunięto klucz Conversions API."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:871 plugin/includes/class-pf-oai-ads-admin.php:958
+msgid "Orders sent from the server"
+msgstr "Zamówienia wysyłane z serwera"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:872
+msgid "Sending from the server:"
+msgstr "Wysyłka z serwera:"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:873
+msgid "The plugin also sends every paid order from your store’s server to OpenAI Ads. The conversion then arrives even when the customer’s browser blocks the Pixel or the customer closes the tab. The server passes the order value, the currency and the product names. For an order the Pixel reported after marketing consent it also adds SHA-256 hashes of the customer data, location data and the available measurement identifiers, IP address and browser information. Without such a report it sends the order without customer data and measurement identifiers. When the Pixel sends the same order too, OpenAI Ads counts it once."
+msgstr "Wtyczka wysyła każde opłacone zamówienie do OpenAI Ads także z serwera sklepu. Dzięki temu konwersja dociera, nawet gdy przeglądarka klienta zablokuje Pixel albo klient zamknie kartę. Serwer przekazuje wartość zamówienia, walutę i nazwy produktów. Dla zamówienia zgłoszonego przez Pixel po zgodzie marketingowej dołącza także skróty SHA-256 danych klienta, dane lokalizacji oraz dostępne identyfikatory pomiaru, adres IP i informacje o przeglądarce. Bez takiego zgłoszenia wysyła zamówienie bez danych klienta i identyfikatorów pomiaru. Gdy to samo zamówienie wyśle też Pixel, OpenAI Ads liczy je raz."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:877
+msgid "Invalid key"
+msgstr "Nieprawidłowy klucz"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:877
+msgid "Paste the whole Conversions API key from OpenAI Ads, without spaces."
+msgstr "Wklej cały klucz Conversions API z OpenAI Ads, bez spacji."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:883
+msgid "Conversions API key"
+msgstr "Klucz Conversions API"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:885
+msgid "Key saved. Paste a new one to change it."
+msgstr "Klucz zapisany. Wklej nowy, aby go zmienić."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:885
+msgid "Paste the Conversions API key"
+msgstr "Wklej klucz Conversions API"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:886
+msgid "Save key"
+msgstr "Zapisz klucz"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:889
+msgid "Create the key in OpenAI Ads Conversions, in the Conversion keys section."
+msgstr "Klucz utworzysz w Konwersjach OpenAI Ads, w sekcji Klucze konwersji."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:894
+msgid "Remove the Conversions API key?"
+msgstr "Usunąć klucz Conversions API?"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:898
+msgid "Remove key"
+msgstr "Usuń klucz"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:911
+msgid "Step-by-step guide"
+msgstr "Instrukcja krok po kroku"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:911
+msgid "Setting up the feed, the Pixel and conversions."
+msgstr "Konfiguracja feedu, Pixela i konwersji."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:912
+msgid "Open the guide"
+msgstr "Otwórz instrukcję"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:915
+msgid "Product feeds and conversions in your account."
+msgstr "Feedy produktowe i konwersje na Twoim koncie."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:917
+msgid "Feeds"
+msgstr "Feeds"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:918
+msgid "Conversions"
+msgstr "Konwersje"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:922
+msgid "Catalog updates"
+msgstr "Aktualizacja katalogu"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:922
+msgid "The file refreshes automatically once a day with WP-Cron. After larger changes in the store use “Sync now”. In a store with little traffic, have a system cron job call wp-cron.php."
+msgstr "Plik odświeża się automatycznie raz dziennie przez WP-Cron. Po większych zmianach w sklepie użyj „Synchronizuj teraz”. W sklepie z małym ruchem ustaw systemowy cron wywołujący wp-cron.php."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:926
+msgid "Contact"
+msgstr "Kontakt"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:926
+msgid "Questions and problems: we reply on business days."
+msgstr "Pytania i problemy: odpisujemy w dni robocze."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:933
+msgid "Guide"
+msgstr "Instrukcja"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:935
+msgid "Connect the product catalog"
+msgstr "Podłącz katalog produktów"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:937
+msgid "Generate the file."
+msgstr "Wygeneruj plik."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:937
+msgid "In the Feed tab choose “Generate now”. Optionally limit the feed to selected categories first."
+msgstr "W zakładce Feed wybierz „Wygeneruj teraz”. Jeśli chcesz, najpierw ogranicz feed do wybranych kategorii."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:938
+msgid "Copy the catalog address."
+msgstr "Skopiuj adres katalogu."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:938
+msgid "When you see “File ready”, click “Copy”."
+msgstr "Gdy zobaczysz „Plik gotowy”, kliknij „Kopiuj”."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:939
+msgid "Add the catalog in OpenAI Ads."
+msgstr "Dodaj katalog w OpenAI Ads."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:939
+msgid "Open Feeds in OpenAI Ads, choose Create Feed and Hosted URL. Paste the address, check the preview and set daily fetching."
+msgstr "Otwórz Feeds w OpenAI Ads, wybierz Create Feed i Hosted URL. Wklej adres, sprawdź podgląd i ustaw codzienne pobieranie."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:940
+msgid "Check the import."
+msgstr "Sprawdź import."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:940
+msgid "OpenAI Ads shows the fetch result and any remarks about products. The Feed tab lists the products left out of the file and why, so that you can complete their data in WooCommerce."
+msgstr "W OpenAI Ads zobaczysz wynik pobrania katalogu i ewentualne uwagi do produktów. Zakładka Feed pokazuje produkty pominięte w pliku i powód, aby można było uzupełnić ich dane w WooCommerce."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:943
+msgid "Measure with the OpenAI Ads Pixel"
+msgstr "Pomiar przez Pixel OpenAI Ads"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:945
+msgid "Prepare consent."
+msgstr "Przygotuj zgody."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:945
+msgid "Install a consent plugin that supports the WordPress Consent API and add the OpenAI Ads measurement to the cookie notice and privacy policy."
+msgstr "Zainstaluj wtyczkę zgód obsługującą WordPress Consent API i dodaj pomiar OpenAI Ads do informacji o cookies i polityki prywatności."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:946
+msgid "Create a data source."
+msgstr "Utwórz źródło danych."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:946
+msgid "In OpenAI Ads Conversions choose Create → Data source, enter the store name and copy the Pixel ID."
+msgstr "W Konwersjach OpenAI Ads wybierz Utwórz → Źródło danych, podaj nazwę sklepu i skopiuj ID piksela."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:947
+msgid "Turn on the Pixel in the plugin."
+msgstr "Włącz Pixel we wtyczce."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:947
+msgid "Paste only the Pixel ID in the Pixel tab, turn on the Pixel and save. The setup code from OpenAI Ads is not needed."
+msgstr "W zakładce Pixel wklej samo ID piksela, włącz Pixel i zapisz. Kod konfiguracji z OpenAI Ads nie jest potrzebny."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:948
+msgid "Check the events."
+msgstr "Sprawdź zdarzenia."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:948
+msgid "Use “Check in the store” in the Pixel tab. Then, after giving marketing consent, visit a product page and add it to the cart. In the OpenAI Ads data source open the check of recent events."
+msgstr "Użyj „Sprawdź działanie w sklepie” w zakładce Pixel. Potem, po udzieleniu zgody marketingowej, odwiedź stronę produktu i dodaj go do koszyka. W źródle danych OpenAI Ads otwórz „Sprawdzanie najnowszych zdarzeń”."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:949
+msgid "Set up the campaign conversion."
+msgstr "Ustaw konwersję kampanii."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:949
+msgid "In OpenAI Ads create a conversion for “Order created” (order_created) and connect it to a campaign."
+msgstr "W OpenAI Ads utwórz konwersję dla „Utworzenie zamówienia” (order_created) i połącz ją z kampanią."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:954
+msgid "Set up the company profile."
+msgstr "Przygotuj profil firmy."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:954
+msgid "Open Business Hub, sign in with a ChatGPT account, add or claim the company profile and complete verification, including the store domain."
+msgstr "Otwórz Business Hub, zaloguj się kontem ChatGPT, dodaj lub przejmij profil firmy i przejdź weryfikację, także domeny sklepu."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:955
+msgid "Add the products."
+msgstr "Dodaj produkty."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:955
+msgid "In the products section choose Hosted URL and paste the Business Hub address from the Feed tab. It is a separate export from the OpenAI Ads feed and updates with it."
+msgstr "W sekcji produktów wybierz Hosted URL i wklej adres Business Hub z zakładki Feed. To osobny eksport niż feed OpenAI Ads i aktualizuje się razem z nim."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:960
+msgid "Create a key."
+msgstr "Utwórz klucz."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:960
+msgid "In OpenAI Ads Conversions open the data source of the store and create a key in the Conversion keys section."
+msgstr "W Konwersjach OpenAI Ads otwórz źródło danych sklepu i utwórz klucz w sekcji Klucze konwersji."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:961
+msgid "Save it in the plugin."
+msgstr "Zapisz go we wtyczce."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:961
+msgid "Paste the key in the Pixel tab under “Orders sent from the server” and save. The Pixel must be on."
+msgstr "Wklej klucz w zakładce Pixel w sekcji „Zamówienia wysyłane z serwera” i zapisz. Pixel musi być włączony."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:962
+msgid "Check the status."
+msgstr "Sprawdź stan."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:962
+msgid "Paid orders go out about ten minutes after payment. If OpenAI Ads rejects the key, the plugin holds the orders and sends them after you save a current key."
+msgstr "Opłacone zamówienia wychodzą około dziesięciu minut po płatności. Jeśli OpenAI Ads odrzuci klucz, wtyczka wstrzymuje zamówienia i wysyła je po zapisaniu aktualnego klucza."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:965
+msgid "How to read the results"
+msgstr "Jak czytać wyniki?"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:966
+msgid "page_viewed is a visit to a page and contents_viewed a product view. items_added is an addition to the cart, checkout_started the start of checkout and order_created a paid order. registration_completed is a new customer account and search_results_viewed a product search. Receiving an event does not yet mean a conversion attributed to an ad."
+msgstr "page_viewed to wizyta na stronie, a contents_viewed obejrzenie produktu. items_added oznacza dodanie do koszyka, checkout_started rozpoczęcie składania zamówienia, a order_created opłacone zamówienie. registration_completed to nowe konto klienta, a search_results_viewed wyszukiwanie produktów. Samo otrzymanie zdarzenia nie oznacza jeszcze konwersji przypisanej reklamie."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:968
+msgid "Consent and privacy"
+msgstr "Zgoda i prywatność"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:969
+msgid "The Pixel works after marketing consent and does not add its own banner. The official OpenAI library stores the __oppref cookie for 30 days and __obref for 365 days; withdrawing consent stops measurement. After consent the Pixel passes e-mail, phone, first and last name as SHA-256 hashes, and postal code, city, region and country without hashing. When the library is blocked, the store forwards the basic events to OpenAI. If another integration already runs the same Pixel ID, the plugin stands down so events are not counted twice."
+msgstr "Pixel działa po zgodzie marketingowej i nie dodaje własnego banera. Oficjalna biblioteka OpenAI zapisuje cookie __oppref na 30 dni i __obref na 365 dni; wycofanie zgody zatrzymuje pomiar. Po zgodzie Pixel przekazuje e-mail, telefon, imię i nazwisko jako skróty SHA-256, a kod pocztowy, miasto, region i kraj bez hashowania. Gdy biblioteka jest zablokowana, podstawowe zdarzenia przekazuje do OpenAI sklep. Jeśli inna integracja używa już tego samego ID piksela, wtyczka ustępuje, aby zdarzenia nie liczyły się podwójnie."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:983
+msgid "The product feed was generated."
+msgstr "Plik produktowy został utworzony."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:984
+msgid "New addresses were generated for the OpenAI Ads feed and the ChatGPT Business Hub file, and the old files were removed. Update both addresses."
+msgstr "Wygenerowano nowe adresy feedu OpenAI Ads i pliku ChatGPT Business Hub, a stare pliki usunięto. Zaktualizuj oba adresy."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:985
+msgid "Category selection saved and the feed updated."
+msgstr "Zapisano wybór kategorii i zaktualizowano feed."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:985
+msgid "Category selection saved."
+msgstr "Zapisano wybór kategorii."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:986
+msgid "The feed includes all categories again."
+msgstr "Feed ponownie obejmuje wszystkie kategorie."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:987
+msgid "Settings saved. The Pixel is on."
+msgstr "Zapisano ustawienia. Pixel jest włączony."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:988
+msgid "Settings saved. The Pixel is off."
+msgstr "Zapisano ustawienia. Pixel jest wyłączony."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:991
+msgid "The selection was saved, but the feed was not updated"
+msgstr "Zapisano wybór, ale nie zaktualizowano feedu"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:991
+msgid "The reason is shown above the tabs."
+msgstr "Przyczynę pokazujemy nad zakładkami."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:992
+msgid "Invalid Pixel ID"
+msgstr "Nieprawidłowy Pixel ID"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:992
+msgid "Use 1 to 128 letters, digits, hyphens or underscores."
+msgstr "Użyj od 1 do 128 liter, cyfr, myślników lub podkreśleń."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:993
+msgid "The test did not start"
+msgstr "Test się nie uruchomił"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:993
+msgid "Turn on the Pixel, save the settings and use a current browser."
+msgstr "Włącz Pixel, zapisz ustawienia i użyj aktualnej przeglądarki."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:1024
+msgid "(opens in a new tab)"
+msgstr "(otwiera się w nowej karcie)"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:1069
+msgid "Not scheduled"
+msgstr "Nie zaplanowano"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:1078
+msgid "Not yet"
+msgstr "Jeszcze nie"
+
+#. translators: %s: time of day.
+#: plugin/includes/class-pf-oai-ads-admin.php:1086
+msgid "today, %s"
+msgstr "dzisiaj, %s"
+
+#. translators: %s: time of day.
+#: plugin/includes/class-pf-oai-ads-admin.php:1090
+msgid "yesterday, %s"
+msgstr "wczoraj, %s"
+
+#. translators: %s: time of day.
+#: plugin/includes/class-pf-oai-ads-admin.php:1094
+msgid "tomorrow, %s"
+msgstr "jutro, %s"
+
+#. translators: %d: number of products.
+#: plugin/includes/class-pf-oai-ads-catalog.php:41
 msgid "%d without selected variation options"
 msgstr "%d bez wybranych opcji wariantu"
 
-#, php-format
+#. translators: %d: number of products.
+#: plugin/includes/class-pf-oai-ads-catalog.php:43
 msgid "%d without a price"
 msgstr "%d bez ceny"
 
-#, php-format
+#. translators: %d: number of products.
+#: plugin/includes/class-pf-oai-ads-catalog.php:45
 msgid "%d without a product image"
 msgstr "%d bez zdjęcia produktu"
 
-#, php-format
+#. translators: %d: number of products.
+#: plugin/includes/class-pf-oai-ads-catalog.php:47
 msgid "%d with more than one brand"
 msgstr "%d z więcej niż jedną marką"
 
-#, php-format
+#. translators: %d: number of products.
+#: plugin/includes/class-pf-oai-ads-catalog.php:49
 msgid "%d without a brand"
 msgstr "%d bez marki"
 
-#, php-format
+#. translators: %d: number of products.
+#: plugin/includes/class-pf-oai-ads-catalog.php:51
 msgid "%d without a name"
 msgstr "%d bez nazwy"
 
-#, php-format
+#. translators: %d: number of products.
+#: plugin/includes/class-pf-oai-ads-catalog.php:53
 msgid "%d without a public product URL"
 msgstr "%d bez publicznego adresu URL produktu"
 
-#, php-format
+#. translators: %d: number of products.
+#: plugin/includes/class-pf-oai-ads-catalog.php:55
+msgid "%d repeating the options of another variation"
+msgstr "%d z tymi samymi opcjami co inny wariant"
+
+#. translators: %d: number of products.
+#: plugin/includes/class-pf-oai-ads-catalog.php:57
+msgid "%d that WooCommerce could not read"
+msgstr "%d, których WooCommerce nie mógł odczytać"
+
+#. translators: %s: comma-separated list of exclusion reasons with product counts.
+#: plugin/includes/class-pf-oai-ads-catalog.php:77
 msgid "Excluded: %s."
 msgstr "Pominięto: %s."
 
+#: plugin/includes/class-pf-oai-ads-catalog.php:89
+msgid "WooCommerce could not read the product catalog."
+msgstr "WooCommerce nie mógł odczytać katalogu produktów."
+
+#: plugin/includes/class-pf-oai-ads-catalog.php:138
 msgid "No published simple products or variations were found."
 msgstr "Nie znaleziono opublikowanych produktów prostych ani wariantów."
 
+#: plugin/includes/class-pf-oai-ads-catalog.php:139
 msgid "No published simple products or variations were found in the selected product categories."
 msgstr "Nie znaleziono opublikowanych produktów prostych ani wariantów w wybranych kategoriach produktów."
+
+#: plugin/includes/class-pf-oai-ads-catalog.php:144
+msgid "No eligible products could be added to the feed."
+msgstr "Nie można dodać żadnych kwalifikujących się produktów do pliku."
+
+#: plugin/includes/class-pf-oai-ads-conversions.php:342
+msgid "OpenAI Ads measurement"
+msgstr "Pomiar OpenAI Ads"
+
+#: plugin/includes/class-pf-oai-ads-conversions.php:353
+msgid "IP address"
+msgstr "Adres IP"
+
+#: plugin/includes/class-pf-oai-ads-conversions.php:354
+msgid "Browser"
+msgstr "Przeglądarka"
+
+#: plugin/includes/class-pf-oai-ads-conversions.php:355 plugin/includes/class-pf-oai-ads-visit-source.php:254
+msgid "Ad click"
+msgstr "Kliknięcie reklamy"
+
+#: plugin/includes/class-pf-oai-ads-conversions.php:356
+msgid "Browser reference"
+msgstr "Identyfikator przeglądarki"
+
+#: plugin/includes/class-pf-oai-ads-feed-file.php:71
+msgid "The feed directory could not be created."
+msgstr "Nie udało się utworzyć katalogu pliku produktowego."
+
+#: plugin/includes/class-pf-oai-ads-feed-file.php:76
+msgid "The temporary feed file could not be created."
+msgstr "Nie udało się utworzyć tymczasowego pliku produktowego."
+
+#: plugin/includes/class-pf-oai-ads-feed-file.php:83
+msgid "The product feed could not be written."
+msgstr "Nie udało się zapisać pliku produktowego."
+
+#: plugin/includes/class-pf-oai-ads-plugin.php:88
+msgid "The latest update stopped before it finished, most likely because the server ran out of memory or time."
+msgstr "Ostatnia aktualizacja przerwała się przed końcem, najpewniej zabrakło pamięci lub czasu serwera."
+
+#: plugin/includes/class-pf-oai-ads-plugin.php:131
+msgid "WooCommerce must be active to generate the feed."
+msgstr "Aby utworzyć plik produktowy, WooCommerce musi być aktywne."
+
+#: plugin/includes/class-pf-oai-ads-visit-source.php:158
+msgid "ChatGPT Ads"
+msgstr "ChatGPT Ads"
+
+#: plugin/includes/class-pf-oai-ads-visit-source.php:159
+msgid "ChatGPT"
+msgstr "ChatGPT"
+
+#: plugin/includes/class-pf-oai-ads-visit-source.php:160
+msgid "Another AI assistant"
+msgstr "Inny asystent AI"
+
+#: plugin/includes/class-pf-oai-ads-visit-source.php:161
+msgid "Google Ads"
+msgstr "Google Ads"
+
+#: plugin/includes/class-pf-oai-ads-visit-source.php:162
+msgid "Google Shopping"
+msgstr "Google Zakupy"
+
+#: plugin/includes/class-pf-oai-ads-visit-source.php:163
+msgid "Google search"
+msgstr "Wyszukiwarka Google"
+
+#: plugin/includes/class-pf-oai-ads-visit-source.php:164
+msgid "Microsoft Ads"
+msgstr "Microsoft Ads"
+
+#: plugin/includes/class-pf-oai-ads-visit-source.php:165
+msgid "Bing"
+msgstr "Bing"
+
+#: plugin/includes/class-pf-oai-ads-visit-source.php:166
+msgid "Meta ads"
+msgstr "Reklamy Meta"
+
+#: plugin/includes/class-pf-oai-ads-visit-source.php:167
+msgid "Facebook or Instagram"
+msgstr "Facebook lub Instagram"
+
+#: plugin/includes/class-pf-oai-ads-visit-source.php:168
+msgid "TikTok ads"
+msgstr "Reklamy TikTok"
+
+#: plugin/includes/class-pf-oai-ads-visit-source.php:169
+msgid "TikTok"
+msgstr "TikTok"
+
+#: plugin/includes/class-pf-oai-ads-visit-source.php:170
+msgid "Another search engine"
+msgstr "Inna wyszukiwarka"
+
+#: plugin/includes/class-pf-oai-ads-visit-source.php:171
+msgid "Price comparison site"
+msgstr "Porównywarka cen"
+
+#: plugin/includes/class-pf-oai-ads-visit-source.php:172
+msgid "Social media"
+msgstr "Media społecznościowe"
+
+#: plugin/includes/class-pf-oai-ads-visit-source.php:173
+msgid "E-mail"
+msgstr "E-mail"
+
+#: plugin/includes/class-pf-oai-ads-visit-source.php:174
+msgid "Other ads"
+msgstr "Inne reklamy"
+
+#: plugin/includes/class-pf-oai-ads-visit-source.php:175
+msgid "Campaign link"
+msgstr "Link kampanii"
+
+#: plugin/includes/class-pf-oai-ads-visit-source.php:176
+msgid "Another website"
+msgstr "Inna strona"
+
+#: plugin/includes/class-pf-oai-ads-visit-source.php:177
+msgid "Direct visit"
+msgstr "Wejście bezpośrednie"
+
+#: plugin/includes/class-pf-oai-ads-visit-source.php:178
+msgid "Unknown"
+msgstr "Nieznane"
+
+#: plugin/includes/class-pf-oai-ads-visit-source.php:229
+msgid "OpenAI Ads: visit source"
+msgstr "OpenAI Ads: źródło wizyty"
+
+#: plugin/includes/class-pf-oai-ads-visit-source.php:250
+msgid "Channel"
+msgstr "Kanał"
+
+#: plugin/includes/class-pf-oai-ads-visit-source.php:251
+msgid "Landing page"
+msgstr "Strona wejścia"
+
+#: plugin/includes/class-pf-oai-ads-visit-source.php:252
+msgid "Campaign"
+msgstr "Kampania"
+
+#: plugin/includes/class-pf-oai-ads-visit-source.php:253
+msgid "Referring site"
+msgstr "Strona odsyłająca"
+
+#: plugin/includes/class-pf-oai-ads-visit-source.php:254
+msgid "yes"
+msgstr "tak"
+
+#: plugin/includes/class-pf-oai-ads-visit-source.php:254
+msgid "no"
+msgstr "nie"
+
+#: plugin/includes/class-pf-oai-ads-visit-source.php:265
+msgid "Recorded by the Pixel after marketing consent. It stays in the store and is not sent to OpenAI."
+msgstr "Zapisane przez Pixel po zgodzie marketingowej. Zostaje w sklepie i nie trafia do OpenAI."
+
+#: plugin/includes/class-pf-oai-ads-admin.php:468
+msgid "Pixel not measuring"
+msgstr "Pixel nie mierzy"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:493
+msgid "no consent plugin"
+msgstr "brak wtyczki zgód"
+
+#: plugin/includes/class-pf-oai-ads-admin.php:1014
+msgid "Pixel: no consent plugin"
+msgstr "Pixel: brak wtyczki zgód"

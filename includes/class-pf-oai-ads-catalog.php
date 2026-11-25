@@ -3,11 +3,14 @@
 defined( 'ABSPATH' ) || exit;
 
 final class PF_OAI_Ads_Catalog {
+	private $variant_selections = array();
+
 	const COLUMNS = array(
 		'item_id',
 		'group_id',
 		'listing_has_variations',
 		'variant_dict',
+		'offer_id',
 		'title',
 		'description',
 		'url',
@@ -35,19 +38,23 @@ final class PF_OAI_Ads_Catalog {
 	public static function exclusion_summary( array $excluded ) {
 		$labels = array(
 			/* translators: %d: number of products. */
-			'variant_options' => __( '%d without selected variation options', 'hostedfeed-openai-ads-for-woocommerce' ),
+			'variant_options'   => __( '%d without selected variation options', 'hostedfeed-openai-ads-for-woocommerce' ),
 			/* translators: %d: number of products. */
-			'price'           => __( '%d without a price', 'hostedfeed-openai-ads-for-woocommerce' ),
+			'price'             => __( '%d without a price', 'hostedfeed-openai-ads-for-woocommerce' ),
 			/* translators: %d: number of products. */
-			'image'           => __( '%d without a product image', 'hostedfeed-openai-ads-for-woocommerce' ),
+			'image'             => __( '%d without a product image', 'hostedfeed-openai-ads-for-woocommerce' ),
 			/* translators: %d: number of products. */
-			'brand_ambiguous' => __( '%d with more than one brand', 'hostedfeed-openai-ads-for-woocommerce' ),
+			'brand_ambiguous'   => __( '%d with more than one brand', 'hostedfeed-openai-ads-for-woocommerce' ),
 			/* translators: %d: number of products. */
-			'brand_missing'   => __( '%d without a brand', 'hostedfeed-openai-ads-for-woocommerce' ),
+			'brand_missing'     => __( '%d without a brand', 'hostedfeed-openai-ads-for-woocommerce' ),
 			/* translators: %d: number of products. */
-			'title'           => __( '%d without a name', 'hostedfeed-openai-ads-for-woocommerce' ),
+			'title'             => __( '%d without a name', 'hostedfeed-openai-ads-for-woocommerce' ),
 			/* translators: %d: number of products. */
-			'url'             => __( '%d without a public product URL', 'hostedfeed-openai-ads-for-woocommerce' ),
+			'url'               => __( '%d without a public product URL', 'hostedfeed-openai-ads-for-woocommerce' ),
+			/* translators: %d: number of products. */
+			'variant_duplicate' => __( '%d repeating the options of another variation', 'hostedfeed-openai-ads-for-woocommerce' ),
+			/* translators: %d: number of products. */
+			'unreadable'        => __( '%d that WooCommerce could not read', 'hostedfeed-openai-ads-for-woocommerce' ),
 		);
 
 		$counts = array();
@@ -71,11 +78,35 @@ final class PF_OAI_Ads_Catalog {
 	}
 
 	public function build_snapshot( array $selected_categories = array() ) {
+		$store_brand = $this->plain_text( get_bloginfo( 'name' ) );
+		$this->variant_selections = array();
+		// Prices as a shopper sees them before giving an address: the store's base location.
+		add_filter( 'woocommerce_get_tax_location', array( $this, 'base_tax_location' ), PHP_INT_MAX );
+		try {
+			return $this->collect_snapshot( $selected_categories, $store_brand );
+		} catch ( Throwable $error ) {
+			// The product list itself could not be read; the previous file stays published.
+			return new WP_Error( 'catalog_unreadable', __( 'WooCommerce could not read the product catalog.', 'hostedfeed-openai-ads-for-woocommerce' ) );
+		} finally {
+			remove_filter( 'woocommerce_get_tax_location', array( $this, 'base_tax_location' ), PHP_INT_MAX );
+		}
+	}
+
+	public function base_tax_location() {
+		return array(
+			WC()->countries->get_base_country(),
+			WC()->countries->get_base_state(),
+			WC()->countries->get_base_postcode(),
+			WC()->countries->get_base_city(),
+		);
+	}
+
+	private function collect_snapshot( array $selected_categories, $store_brand ) {
 		$rows         = array();
 		$excluded     = array();
 		$source_items = 0;
+		$filtered     = 0;
 		$page         = 1;
-		$store_brand  = $this->plain_text( get_bloginfo( 'name' ) );
 
 		do {
 			$result = wc_get_products(
@@ -91,31 +122,12 @@ final class PF_OAI_Ads_Catalog {
 			);
 
 			foreach ( $result->products as $product ) {
-				if ( ! $product instanceof WC_Product || 'hidden' === $product->get_catalog_visibility() ) {
-					continue;
+				try {
+					$this->collect_product( $product, $selected_categories, $store_brand, $rows, $excluded, $source_items, $filtered );
+				} catch ( Throwable $error ) {
+					++$source_items;
+					$this->collect( new WP_Error( 'unreadable' ), $rows, $excluded );
 				}
-				if ( ! $this->matches_categories( $product, $selected_categories ) ) {
-					continue;
-				}
-
-				if ( $product->is_type( 'variable' ) ) {
-					foreach ( $product->get_children() as $variation_id ) {
-						$variation = wc_get_product( $variation_id );
-						if ( ! $variation instanceof WC_Product_Variation || 'publish' !== get_post_status( $variation_id ) ) {
-							continue;
-						}
-						++$source_items;
-						$this->collect( $this->product_row( $variation, $product, $store_brand ), $rows, $excluded );
-					}
-					continue;
-				}
-
-				if ( ! $product->is_type( 'simple' ) ) {
-					continue;
-				}
-
-				++$source_items;
-				$this->collect( $this->product_row( $product, null, $store_brand ), $rows, $excluded );
 			}
 
 			++$page;
@@ -133,12 +145,67 @@ final class PF_OAI_Ads_Catalog {
 		}
 
 		return array(
-			'csv'              => $this->render_csv( $rows ),
-			'source_items'     => $source_items,
-			'output_items'     => count( $rows ),
-			'excluded_items'   => max( 0, $source_items - count( $rows ) ),
-			'excluded_reasons' => $excluded,
+			'csv'               => $this->render_csv( $this->with_offer_ids( $rows ) ),
+			'business_csv'      => $this->business_csv( $this->with_offer_ids( $rows ) ),
+			'source_items'      => $source_items,
+			'output_items'      => count( $rows ),
+			'excluded_items'    => max( 0, $source_items - count( $rows ) ),
+			'excluded_reasons'  => $excluded,
+			'filtered_products' => $filtered,
 		);
+	}
+
+	private function collect_product( $product, array $selected_categories, $store_brand, array &$rows, array &$excluded, &$source_items, &$filtered ) {
+		if ( ! $product instanceof WC_Product || 'hidden' === $product->get_catalog_visibility() ) {
+			return;
+		}
+		if ( ! $product->is_type( 'variable' ) && ! $product->is_type( 'simple' ) ) {
+			return;
+		}
+		if ( ! $this->matches_categories( $product, $selected_categories ) ) {
+			++$filtered;
+			return;
+		}
+
+		if ( $product->is_type( 'variable' ) ) {
+			foreach ( $product->get_children() as $variation_id ) {
+				$variation = wc_get_product( $variation_id );
+				if ( ! $variation instanceof WC_Product_Variation || 'publish' !== get_post_status( $variation_id ) ) {
+					continue;
+				}
+				++$source_items;
+				$this->collect( $this->safe_row( $variation, $product, $store_brand ), $rows, $excluded );
+			}
+			return;
+		}
+
+		++$source_items;
+		$this->collect( $this->safe_row( $product, null, $store_brand ), $rows, $excluded );
+	}
+
+	/**
+	 * One product that a theme or another plugin breaks while it is read must not keep the
+	 * whole catalog out of date: it is left out and counted, and the rest of the feed is built.
+	 */
+	private function safe_row( WC_Product $product, ?WC_Product $parent, $store_brand ) {
+		try {
+			return $this->product_row( $product, $parent, $store_brand );
+		} catch ( Throwable $error ) {
+			return new WP_Error( 'unreadable' );
+		}
+	}
+
+	/**
+	 * The store's own product code is the offer ID only when no other row shares it.
+	 */
+	private function with_offer_ids( array $rows ) {
+		$counts = array_count_values( array_filter( wp_list_pluck( $rows, 'offer_id' ), 'strlen' ) );
+		foreach ( $rows as $index => $row ) {
+			if ( '' !== $row['offer_id'] && 1 !== $counts[ $row['offer_id'] ] ) {
+				$rows[ $index ]['offer_id'] = '';
+			}
+		}
+		return $rows;
 	}
 
 	private function collect( $row, array &$rows, array &$excluded ) {
@@ -177,13 +244,14 @@ final class PF_OAI_Ads_Catalog {
 			return new WP_Error( 'variant_options' );
 		}
 
-		$price = $this->money( $this->regular_price( $product ) );
+		$regular_price = $this->display_price( $product, $this->regular_price( $product ) );
+		$price         = $this->money( $regular_price );
 		if ( '' === $price ) {
 			return new WP_Error( 'price' );
 		}
 
 		$image_url = $this->image_url( $product, $parent );
-		if ( ! wp_http_validate_url( $image_url ) ) {
+		if ( '' === $image_url ) {
 			return new WP_Error( 'image' );
 		}
 
@@ -205,9 +273,23 @@ final class PF_OAI_Ads_Catalog {
 
 		$attributes = $this->product_attributes( $source, $variants );
 
+		// The promotional price only when the store shows it below the regular price.
 		$sale_price = '';
 		if ( $product->is_on_sale() ) {
-			$sale_price = $this->money( $product->get_sale_price() );
+			$sale_amount = $this->display_price( $product, $product->get_sale_price() );
+			if ( is_numeric( $sale_amount ) && (float) $sale_amount < (float) $regular_price ) {
+				$sale_price = $this->money( $sale_amount );
+			}
+		}
+
+		if ( '' !== $variants['group_id'] ) {
+			$options = json_decode( $variants['variant_dict'], true );
+			ksort( $options );
+			$selection = $variants['group_id'] . "\n" . wp_json_encode( $options );
+			if ( isset( $this->variant_selections[ $selection ] ) ) {
+				return new WP_Error( 'variant_duplicate' );
+			}
+			$this->variant_selections[ $selection ] = true;
 		}
 
 		return array(
@@ -215,6 +297,7 @@ final class PF_OAI_Ads_Catalog {
 			'group_id'              => $variants['group_id'],
 			'listing_has_variations' => $variants['listing_has_variations'],
 			'variant_dict'         => $variants['variant_dict'],
+			'offer_id'             => $this->plain_text( $product->get_sku( 'edit' ) ),
 			'title'                => $title,
 			'description'          => $description,
 			'url'                  => esc_url_raw( $url ),
@@ -378,7 +461,25 @@ final class PF_OAI_Ads_Catalog {
 		if ( ! $image_id && $parent ) {
 			$image_id = $parent->get_image_id();
 		}
-		return $image_id ? (string) wp_get_attachment_url( $image_id ) : '';
+		return $image_id ? $this->attachment_url( $image_id ) : '';
+	}
+
+	/**
+	 * A public image address, or nothing when the file is gone from the uploads directory.
+	 * Images served from elsewhere (a CDN or offloaded media) are kept as WordPress reports them.
+	 */
+	private function attachment_url( $attachment_id ) {
+		$url     = (string) wp_get_attachment_url( $attachment_id );
+		$uploads = wp_upload_dir( null, false );
+		if ( empty( $uploads['error'] ) && 0 === strpos( $url, trailingslashit( $uploads['baseurl'] ) ) ) {
+			$file = get_attached_file( $attachment_id );
+			return $file && file_exists( $file ) && wp_http_validate_url( $url ) ? $url : '';
+		}
+
+		// Elsewhere only the form is checked: resolving every CDN host would slow the feed and
+		// drop hosts that resolve to private addresses for this server.
+		$parts = wp_parse_url( $url );
+		return is_array( $parts ) && isset( $parts['scheme'], $parts['host'] ) && in_array( strtolower( $parts['scheme'] ), array( 'http', 'https' ), true ) && empty( $parts['user'] ) ? $url : '';
 	}
 
 	private function brand( WC_Product $product, $store_brand ) {
@@ -460,8 +561,8 @@ final class PF_OAI_Ads_Catalog {
 		}
 		$images = array();
 		foreach ( $product->get_gallery_image_ids() as $image_id ) {
-			$url = wp_get_attachment_url( $image_id );
-			if ( $url && wp_http_validate_url( $url ) && $image_id !== $product->get_image_id() ) {
+			$url = $this->attachment_url( $image_id );
+			if ( '' !== $url && (int) $image_id !== (int) $product->get_image_id() ) {
 				$images[] = str_replace( ',', '%2C', esc_url_raw( $url ) );
 			}
 		}
@@ -471,6 +572,26 @@ final class PF_OAI_Ads_Catalog {
 	private function regular_price( WC_Product $product ) {
 		$price = $product->get_regular_price();
 		return '' !== $price ? $price : $product->get_price();
+	}
+
+	/**
+	 * The amount as the store shows it to shoppers: with or without tax, following the
+	 * WooCommerce tax display setting for the shop.
+	 */
+	private function display_price( WC_Product $product, $amount ) {
+		if ( '' === (string) $amount || ! is_numeric( $amount ) ) {
+			return '';
+		}
+
+		return self::decimal( wc_get_price_to_display( $product, array( 'price' => $amount, 'qty' => 1 ) ) );
+	}
+
+	/**
+	 * A number as text with a dot for decimals whatever the server locale: before PHP 8 a number
+	 * cast to text follows the locale, and "123,45" would leave the product without a price.
+	 */
+	public static function decimal( $value ) {
+		return rtrim( rtrim( sprintf( '%.10F', (float) $value ), '0' ), '.' );
 	}
 
 	private function money( $amount ) {
@@ -522,11 +643,35 @@ final class PF_OAI_Ads_Catalog {
 		return function_exists( 'mb_substr' ) ? mb_substr( $value, 0, $length ) : substr( $value, 0, $length );
 	}
 
-	private function render_csv( array $rows ) {
-		$csv = $this->csv_line( self::COLUMNS );
+	/**
+	 * The country ChatGPT Business Hub shows the products in: the store's own country.
+	 */
+	public static function business_hub_country() {
+		$base_location = wc_get_base_location();
+		$country       = isset( $base_location['country'] ) ? strtoupper( $base_location['country'] ) : '';
+		return preg_match( '/^[A-Z]{2}$/', $country ) ? $country : '';
+	}
+
+	/**
+	 * The separate ChatGPT Business Hub export: the same rows with the target country on each,
+	 * which the Ads feed leaves out because OpenAI Ads drops rows that carry it.
+	 */
+	private function business_csv( array $rows ) {
+		$country = self::business_hub_country();
+		if ( '' === $country ) {
+			return '';
+		}
+		foreach ( $rows as $index => $row ) {
+			$rows[ $index ]['target_countries'] = $country;
+		}
+		return $this->render_csv( $rows, array_merge( self::COLUMNS, array( 'target_countries' ) ) );
+	}
+
+	private function render_csv( array $rows, array $columns = self::COLUMNS ) {
+		$csv = $this->csv_line( $columns );
 		foreach ( $rows as $row ) {
 			$values = array();
-			foreach ( self::COLUMNS as $column ) {
+			foreach ( $columns as $column ) {
 				$values[] = isset( $row[ $column ] ) ? $row[ $column ] : '';
 			}
 			$csv .= $this->csv_line( $values );

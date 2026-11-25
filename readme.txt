@@ -4,7 +4,7 @@ Tags: woocommerce, product feed, openai ads, chatgpt ads, catalog
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,7 +29,15 @@ OpenAI Ads manages catalog processing and campaign reporting. Product requiremen
 
 == Optional OpenAI Ads Pixel ==
 
-The optional Pixel measures page and product views, cart additions, checkout starts, and paid orders when the WordPress Consent API permits marketing measurement. To measure campaign conversions, create an OpenAI Ads conversion event for `order_created` and assign it to a campaign.
+The optional Pixel measures page and product views, cart additions, checkout starts, paid orders, new customer accounts, and product searches when the WordPress Consent API permits marketing measurement. It uses OpenAI's official measurement library and passes customer e-mail, phone, and name only as SHA-256 hashes. When a browser blocks the library, the store forwards the basic events to OpenAI itself. If another integration already runs the same Pixel ID, the plugin stands down. A one-time test in the plugin checks the Pixel in your store. For each paid order measured after consent, the order screen shows where the visit came from (ChatGPT Ads, ChatGPT, other AI assistants, search, social media, campaigns and more) and the page it landed on. To measure campaign conversions, create an OpenAI Ads conversion event for `order_created` and assign it to a campaign.
+
+== ChatGPT Business Hub ==
+
+Business Hub manages your company profile and product catalog in ChatGPT, separately from OpenAI Ads campaigns. The plugin prepares a separate Business Hub export next to the OpenAI Ads feed: the same products and prices with the store country from WooCommerce settings as the target country. The Feed tab shows its address and the steps to add it in Business Hub.
+
+== Optional Conversions API ==
+
+With a Conversions API key from OpenAI Ads, the store's server also sends every paid order placed at checkout to OpenAI Ads, about ten minutes after payment. The conversion then arrives even when the shopper's browser blocks the Pixel or the tab is closed. The browser and server copies share an event ID, so OpenAI Ads counts the order once. Customer data goes with the server copy only for orders that the Pixel reported after marketing consent. Orders wait in the WooCommerce Action Scheduler and are retried when OpenAI is unavailable; a rejected key holds them until you save a current key.
 
 HostedFeed does not manage campaigns or budgets. Feed generation runs in WordPress and does not require an API key or an external feed synchronization service.
 
@@ -41,9 +49,9 @@ Need help preparing your WooCommerce catalog or connecting the feed to ChatGPT A
 
 1. Install and activate WooCommerce.
 2. Upload and activate this plugin.
-3. Open WooCommerce > OpenAI Ads Feed.
-4. Select "Generate product feed."
-5. Copy the Hosted URL shown by the plugin.
+3. Open WooCommerce > OpenAI Ads.
+4. In the Feed tab, select "Generate now."
+5. Copy the feed address (Hosted URL) shown by the plugin.
 6. In OpenAI Ads, create a feed using Hosted URL and paste the copied address.
 7. Keep WP-Cron working so the feed can refresh daily. Stores with little traffic should configure a system cron job to call `wp-cron.php`.
 
@@ -59,7 +67,11 @@ Published simple products and published variations of variable products are supp
 
 In the plugin settings, you can limit the feed to selected product categories. Selecting a parent category also includes products assigned to its subcategories. With no categories selected, all eligible products are included.
 
-The brand is read from WooCommerce Brands or a product brand attribute. Products without a brand use the store name as their brand. Products assigned to more than one brand are omitted. SKU is not treated as a manufacturer part number. Physical condition is included only when a `Condition` or `Stan` attribute explicitly contains `new`, `used`, or `refurbished`. Check the resulting feed before using it for second-hand or refurbished goods.
+The brand is read from WooCommerce Brands or a product brand attribute. Products without a brand use the store name as their brand. Products assigned to more than one brand are omitted. SKU is not treated as a manufacturer part number; a SKU that no other feed item shares is sent as the offer ID. Physical condition is included only when a `Condition` or `Stan` attribute explicitly contains `new`, `used`, or `refurbished`. Check the resulting feed before using it for second-hand or refurbished goods.
+
+Prices and sale prices are sent as the store shows them, with or without tax according to the WooCommerce tax display setting, for the store's base location. A sale price that is not below the regular price is left out.
+
+Products whose image file is missing from the uploads directory are left out, as are gallery images whose files are missing. Images served from a CDN or offloaded media stay as WordPress reports them. A product that WooCommerce or another plugin fails to read, and a variation repeating the options of another variation, are left out and counted; the rest of the feed is still generated.
 
 When provided by product attributes, color, size, and material are included in the feed. Variations use their selected values and inherit other values from the parent product.
 
@@ -67,21 +79,41 @@ The feed includes the two-letter country code configured as the WooCommerce stor
 
 = Does the plugin send customer or order data? =
 
-The product feed contains only catalog data. If the optional Pixel is enabled, it sends page, product, cart, checkout, and paid-order events when the WordPress Consent API allows marketing measurement. The OpenAI SDK may also process supported matching information it detects in website forms in the browser. See Privacy for details.
+The product feed contains only catalog data. If the optional Pixel is enabled and the WordPress Consent API allows marketing measurement, the Pixel sends page, product, cart, checkout, account registration, product search, and paid-order events. With them it passes the customer's e-mail address, phone number, and first and last name as SHA-256 hashes, the customer number of a registered customer as a SHA-256 hash, and postal code, city, region, and country without hashing. See Privacy and External services for details.
 
 = Is the feed URL public? =
 
-OpenAI must be able to fetch the URL without signing in. The address contains a random token and is not linked from the storefront. Treat it as private. The settings page can rotate the URL if needed.
+OpenAI must be able to fetch the URL without signing in. The address contains a random token and is not linked from the storefront. Treat it as private. The Feed tab can change the address if needed.
 
 = How often does the feed update? =
 
-The plugin regenerates the complete CSV file daily with WP-Cron. A manual regeneration button is also available.
+The plugin regenerates the complete CSV file daily with WP-Cron. The "Sync now" button updates it on demand.
 
 = Does the plugin support the OpenAI Ads Pixel? =
 
-The Pixel is disabled by default. When enabled, the plugin sends page and product views, cart additions, checkout starts, and paid order events only when the WordPress Consent API allows marketing measurement. A compatible consent management plugin must be installed and configured.
+The Pixel is disabled by default. When enabled, the plugin measures through OpenAI's official library only when the WordPress Consent API allows marketing measurement. A compatible consent management plugin must be installed and configured. Without the WordPress Consent API, or while no consent plugin sets the consent type in it, the Pixel does not measure.
+
+When a browser blocks OpenAI's library or it does not answer within eight seconds, the same page sends the basic events (page and product views, cart additions, checkout starts, and paid orders) to the store's own REST API, which forwards them to OpenAI without customer data. Withdrawing consent stops measurement before any forwarding.
+
+If another integration already initializes OpenAI's library with the same Pixel ID, the plugin stands down so that events are not counted twice.
+
+The order event uses an event ID derived from the order number with a secret key of the store, so OpenAI does not receive the order number itself.
+
+The "Check in the store" button in the Pixel tab opens the store in a new tab and shows which steps of the Pixel ran there. It changes no consent.
 
 To count paid orders as campaign conversions, create a conversion event in OpenAI Ads using this data source and the `order_created` event, then attach that conversion to your campaign.
+
+= Where do I see which orders came from ChatGPT? =
+
+With the Pixel on, the order confirmation page tells your store where the visit began, after marketing consent: the referring site, the campaign tags (`utm_source`, `utm_medium`, `utm_campaign`), which ad-click parameters the landing address carried (never their values), and the catalog page it landed on. The plugin classifies it into a channel such as ChatGPT Ads, ChatGPT or Google Ads, shows it in the "OpenAI Ads: visit source" box of the order screen, and writes the purchase with its value and product names to the WooCommerce log (WooCommerce > Status > Logs, source `hostedfeed-openai-ads`). This information stays in your store and is not sent to OpenAI.
+
+= What does the Conversions API key do? =
+
+It turns on sending of paid orders from your store's server. For each paid order placed at checkout, the server sends the order value, currency, and products to OpenAI Ads with the same event ID the Pixel uses. For an order the Pixel reported after marketing consent, it also sends the hashed e-mail, phone, names, and customer number, the postal code, city, and country, the ad click and browser references, the shopper's IP address, and browser information. Other orders go without customer data. The key is stored in the WordPress database and is never shown again on the settings screen. Removing the key stops sending; the send history stays on the orders, and orders still waiting go out if a key is saved again within seven days. The same applies while the plugin is deactivated. An order cancelled or refunded before it goes out is not sent.
+
+= How is the Business Hub export different from the OpenAI Ads feed? =
+
+It has the same products and prices plus a `target_countries` column with the store country set in WooCommerce. The OpenAI Ads feed leaves that column out because OpenAI Ads drops rows that carry it. Both files update together, live under the same private address, and change together when you change the feed address.
 
 = Does this plugin manage campaigns or budgets? =
 
@@ -95,11 +127,47 @@ Email hello@syntropicsignal.ai.
 
 The plugin stores the generated product CSV under the WordPress uploads directory at an unguessable URL. Anyone with that URL can read the product data in the file. The product feed does not contain customer details or order data.
 
-When enabled, the OpenAI Ads Pixel sends page and product identifiers, cart item identifiers and quantities, checkout events, and totals and product items from paid orders when marketing measurement is allowed. The OpenAI Pixel SDK may also process supported matching information it detects in website forms in the browser. Configure your privacy notice and consent management plugin before enabling the Pixel.
+When enabled, the OpenAI Ads Pixel works only after marketing consent in the WordPress Consent API. It sends page and product identifiers, cart item identifiers and quantities, checkout starts, account registrations, product searches, and the total and products of paid orders. For a logged-in customer and on the order confirmation page it also passes e-mail address, phone number, first and last name, and customer number as SHA-256 hashes, and postal code, city, region, and country without hashing. The OpenAI library stores the `__oppref` (30 days) and `__obref` (365 days) cookies. When the library is blocked, the plugin sets its own `__oppref` cookie with the ad click reference and clears it when consent is withdrawn. Configure your privacy notice and consent management plugin before enabling the Pixel.
 
-OpenAI retrieves the file after the store owner adds its Hosted URL in OpenAI Ads. That retrieval is governed by the store owner's agreement with OpenAI.
+With the Pixel on and after marketing consent, the order confirmation page reports to your store's REST API where the visit began: referring site, campaign tags, the names of ad-click parameters present on the landing address, and the landing catalog page. The store keeps this with the order, also for an order paid later, and writes the order (order number, status, value, currency, product names, and visit source) to the WooCommerce log. A landing page that is not a catalog page is left out. None of it is sent to OpenAI or to Syntropic.
+
+With a Conversions API key, the order confirmation page also reports the order to your store's REST API after marketing consent, with the ad click and browser references, including an order paid later (for example by bank transfer). The store keeps them, with the shopper's IP address and browser, in the order's data until the order is sent, and for at most eight days, and sends them to OpenAI with the order once it is paid. WooCommerce's personal data export and erasure, and its order anonymisation, include this data. The send outcome is kept in the order's data.
+
+The store test in the Pixel tab keeps a random token and the reported test steps for three minutes in a WordPress transient. It stores no visitor data.
+
+OpenAI retrieves the feed file after the store owner adds its Hosted URL in OpenAI Ads. That retrieval is governed by the store owner's agreement with OpenAI.
+
+== External services ==
+
+This plugin connects to OpenAI services only for features the store owner turns on:
+
+* OpenAI Ads and ChatGPT Business Hub feed retrieval: OpenAI downloads the product CSV files from your store after you add their addresses in OpenAI Ads or Business Hub. The plugin itself sends nothing.
+* OpenAI measurement library (`https://bzrcdn.openai.com/sdk/oaiq.min.js`): loaded in the shopper's browser when the Pixel is enabled and marketing consent is given. It sends the measured events and the hashed matching data described in Privacy to OpenAI.
+* OpenAI Conversions API (`https://bzr.openai.com/v1/events`): only when you save a Conversions API key, your store's server sends each paid order placed at checkout as described under "What does the Conversions API key do?".
+* OpenAI event endpoint (`https://bzr.openai.com/v1/sdk/events`): when a shopper's browser blocks the library, your store's server forwards that browser's events to OpenAI: the Pixel ID, event name, event ID, products, quantities, amount, currency, and ad click reference. No customer data is forwarded.
+
+These services are provided by OpenAI: [Terms of use](https://openai.com/policies/terms-of-use/) and [Privacy policy](https://openai.com/policies/privacy-policy/).
 
 == Changelog ==
+
+= 1.3.0 =
+* New settings screen: Overview, Feed, Categories, Pixel and Help tabs, feed and Pixel status in the header, and a step-by-step guide.
+* Feed prices and sale prices as the store shows them, with or without tax; sale prices not below the price are left out.
+* Products that cannot be read and images whose files are missing no longer stop or break the feed; they are left out and counted.
+* The SKU is sent as the offer ID when it is unique; repeated variation options are left out; products filtered out by categories are counted.
+* Pixel: OpenAI's library measures only for this Pixel ID, stands down when another integration runs the same ID, and identifies the customer with SHA-256 hashes after consent.
+* Pixel: when a browser blocks OpenAI's library, the store forwards the basic events to OpenAI without customer data.
+* Pixel: the order event ID no longer exposes the order number; new account registration, product search and page-reload cart addition events; a "Check in the store" test.
+* Optional Conversions API: paid orders are also sent from the store's server with the Pixel's event ID, with customer data only for orders reported after consent.
+* The order screen shows where each measured purchase came from, such as ChatGPT Ads or ChatGPT, and the WooCommerce log records it.
+* A separate ChatGPT Business Hub export and setup steps.
+* Pixel: the purchase is measured with block themes such as Twenty Twenty-Five too.
+* Pixel: nothing is measured until a consent plugin sets the consent type in the WordPress Consent API.
+* Pixel: order amounts are counted by the store in the currency's minor units, so the browser and the server send the same value; long or encoded product and page names no longer drop events.
+* Orders paid after the confirmation page (for example by bank transfer) keep their visit source, ad click and customer data for the server copy.
+* Conversions API: orders wait for a new key after a rejected or removed key and while the plugin is deactivated; orders cancelled before sending are not sent; browser data is deleted after sending and is covered by WooCommerce's personal data export and erasure.
+* Feed: an update stopped by the server shows as failed, and prices are written correctly with comma-decimal server locales on PHP 7.4.
+* Settings: messages appear in the tab where the action was made, and a Pixel ID saved while the Pixel is off is kept.
 
 = 1.2.0 =
 * Use the store name as the brand for products without a brand.

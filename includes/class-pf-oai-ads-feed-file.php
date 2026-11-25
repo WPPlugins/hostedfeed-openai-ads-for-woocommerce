@@ -6,14 +6,16 @@ final class PF_OAI_Ads_Feed_File {
 	const TOKEN_OPTION = 'pf_oai_ads_feed_token';
 	const DIRECTORY    = 'hostedfeed-openai-ads-for-woocommerce';
 	const FILENAME     = 'products.csv';
+	// The ChatGPT Business Hub export, next to the Ads feed under the same private address.
+	const BUSINESS_FILENAME = 'business.csv';
 
-	public function publish( $contents ) {
+	public function publish( $contents, $business = '' ) {
 		$token = $this->get_token();
 		if ( '' === $token ) {
 			$token = $this->new_token();
 		}
 
-		$result = $this->write( $token, $contents );
+		$result = $this->write( $token, $contents, $business );
 		if ( is_wp_error( $result ) ) {
 			return $result;
 		}
@@ -22,10 +24,10 @@ final class PF_OAI_Ads_Feed_File {
 		return $result;
 	}
 
-	public function rotate( $contents ) {
+	public function rotate( $contents, $business = '' ) {
 		$old_token = $this->get_token();
 		$new_token = $this->new_token();
-		$result    = $this->write( $new_token, $contents );
+		$result    = $this->write( $new_token, $contents, $business );
 
 		if ( is_wp_error( $result ) ) {
 			return $result;
@@ -39,9 +41,9 @@ final class PF_OAI_Ads_Feed_File {
 		return $result;
 	}
 
-	public function get_url() {
+	public function get_url( $filename = self::FILENAME ) {
 		$token = $this->get_token();
-		if ( '' === $token || ! file_exists( $this->path( $token ) ) ) {
+		if ( '' === $token || ! file_exists( $this->path( $token, $filename ) ) ) {
 			return '';
 		}
 
@@ -50,7 +52,7 @@ final class PF_OAI_Ads_Feed_File {
 			return '';
 		}
 
-		return trailingslashit( $uploads['baseurl'] ) . self::DIRECTORY . '/' . rawurlencode( $token ) . '/' . self::FILENAME;
+		return trailingslashit( $uploads['baseurl'] ) . self::DIRECTORY . '/' . rawurlencode( $token ) . '/' . $filename;
 	}
 
 	public function exists() {
@@ -58,7 +60,7 @@ final class PF_OAI_Ads_Feed_File {
 		return '' !== $token && file_exists( $this->path( $token ) );
 	}
 
-	private function write( $token, $contents ) {
+	private function write( $token, $contents, $business = '' ) {
 		$uploads = wp_upload_dir();
 		if ( ! empty( $uploads['error'] ) ) {
 			return new WP_Error( 'upload_directory', sanitize_text_field( $uploads['error'] ) );
@@ -81,6 +83,21 @@ final class PF_OAI_Ads_Feed_File {
 			return new WP_Error( 'feed_file', __( 'The product feed could not be written.', 'hostedfeed-openai-ads-for-woocommerce' ) );
 		}
 
+		// Business Hub keeps its last good file if this one cannot be written.
+		$business_path = $this->path( $token, self::BUSINESS_FILENAME );
+		if ( '' === (string) $business ) {
+			if ( file_exists( $business_path ) ) {
+				wp_delete_file( $business_path );
+			}
+		} else {
+			$temporary = tempnam( $directory, 'feed-' );
+			if ( false !== $temporary ) {
+				if ( ! $filesystem->put_contents( $temporary, (string) $business, 0644 ) || ! $filesystem->move( $temporary, $business_path, true ) ) {
+					$filesystem->delete( $temporary, false, 'f' );
+				}
+			}
+		}
+
 		$this->write_index( dirname( $directory ) );
 		$this->write_index( $directory );
 
@@ -99,7 +116,7 @@ final class PF_OAI_Ads_Feed_File {
 
 	private function delete_token_files( $token ) {
 		$directory = $this->directory( $token );
-		foreach ( array( self::FILENAME, 'index.html' ) as $filename ) {
+		foreach ( array( self::FILENAME, self::BUSINESS_FILENAME, 'index.html' ) as $filename ) {
 			$path = trailingslashit( $directory ) . $filename;
 			if ( file_exists( $path ) ) {
 				wp_delete_file( $path );
@@ -130,7 +147,7 @@ final class PF_OAI_Ads_Feed_File {
 		return trailingslashit( $uploads['basedir'] ) . self::DIRECTORY . '/' . $token;
 	}
 
-	private function path( $token ) {
-		return trailingslashit( $this->directory( $token ) ) . self::FILENAME;
+	private function path( $token, $filename = self::FILENAME ) {
+		return trailingslashit( $this->directory( $token ) ) . $filename;
 	}
 }

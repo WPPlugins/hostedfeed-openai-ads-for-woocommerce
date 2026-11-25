@@ -2,8 +2,8 @@
 /**
  * Plugin Name: OpenAI Ads and ChatGPT Ads for WooCommerce – HostedFeed
  * Plugin URI: https://syntropicsignal.ai/hostedfeed-openai-ads-for-woocommerce/
- * Description: Connect WooCommerce to OpenAI Ads and ChatGPT Ads with a daily product feed.
- * Version: 1.2.0
+ * Description: Connect WooCommerce to OpenAI Ads and ChatGPT Ads with a daily product feed, the OpenAI Ads Pixel and the Conversions API.
+ * Version: 1.3.0
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PF_OAI_ADS_VERSION', '1.2.0' );
+define( 'PF_OAI_ADS_VERSION', '1.3.0' );
 define( 'PF_OAI_ADS_PLUGIN_LOCALE_FILTER', 'plugin_locale' );
 define( 'PF_OAI_ADS_FILE', __FILE__ );
 define( 'PF_OAI_ADS_DIR', plugin_dir_path( __FILE__ ) );
@@ -27,6 +27,10 @@ define( 'PF_OAI_ADS_URL', plugin_dir_url( __FILE__ ) );
 
 require_once PF_OAI_ADS_DIR . 'includes/class-pf-oai-ads-catalog.php';
 require_once PF_OAI_ADS_DIR . 'includes/class-pf-oai-ads-feed-file.php';
+require_once PF_OAI_ADS_DIR . 'includes/class-pf-oai-ads-customer.php';
+require_once PF_OAI_ADS_DIR . 'includes/class-pf-oai-ads-measurement.php';
+require_once PF_OAI_ADS_DIR . 'includes/class-pf-oai-ads-conversions.php';
+require_once PF_OAI_ADS_DIR . 'includes/class-pf-oai-ads-visit-source.php';
 require_once PF_OAI_ADS_DIR . 'includes/class-pf-oai-ads-plugin.php';
 require_once PF_OAI_ADS_DIR . 'includes/class-pf-oai-ads-admin.php';
 
