@@ -107,6 +107,7 @@ final class PF_OAI_Ads_Plugin {
 			'source_items'       => absint( $snapshot['source_items'] ),
 			'output_items'       => absint( $snapshot['output_items'] ),
 			'excluded_items'     => absint( $snapshot['excluded_items'] ),
+			'excluded_reasons'   => array_map( 'absint', $snapshot['excluded_reasons'] ),
 			'last_error_code'    => '',
 			'last_error'         => '',
 		);

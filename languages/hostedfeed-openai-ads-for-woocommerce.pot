@@ -196,10 +196,6 @@ msgstr ""
 msgid "No eligible products could be added to the feed."
 msgstr ""
 
-#: plugin/includes/class-pf-oai-ads-catalog.php:177
-msgid "A variation has no selected options."
-msgstr ""
-
 #: plugin/includes/class-pf-oai-ads-feed-file.php:74
 msgid "The feed directory could not be created."
 msgstr ""
@@ -271,4 +267,42 @@ msgid "Pixel settings were saved."
 msgstr ""
 
 msgid "Enter a valid Pixel ID before enabling the Pixel."
+msgstr ""
+
+#, php-format
+msgid "%d without selected variation options"
+msgstr ""
+
+#, php-format
+msgid "%d without a price"
+msgstr ""
+
+#, php-format
+msgid "%d without a product image"
+msgstr ""
+
+#, php-format
+msgid "%d with more than one brand"
+msgstr ""
+
+#, php-format
+msgid "%d without a brand"
+msgstr ""
+
+#, php-format
+msgid "%d without a name"
+msgstr ""
+
+#, php-format
+msgid "%d without a public product URL"
+msgstr ""
+
+#, php-format
+msgid "Excluded: %s."
+msgstr ""
+
+msgid "No published simple products or variations were found."
+msgstr ""
+
+msgid "No published simple products or variations were found in the selected product categories."
 msgstr ""

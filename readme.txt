@@ -4,7 +4,7 @@ Tags: woocommerce, product feed, openai ads, chatgpt ads, catalog
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -59,7 +59,7 @@ Published simple products and published variations of variable products are supp
 
 In the plugin settings, you can limit the feed to selected product categories. Selecting a parent category also includes products assigned to its subcategories. With no categories selected, all eligible products are included.
 
-The brand is read from WooCommerce Brands or a product brand attribute. Products without a brand are omitted; the store name is not used as a substitute. SKU is not treated as a manufacturer part number. Physical condition is included only when a `Condition` or `Stan` attribute explicitly contains `new`, `used`, or `refurbished`. Check the resulting feed before using it for second-hand or refurbished goods.
+The brand is read from WooCommerce Brands or a product brand attribute. Products without a brand use the store name as their brand. Products assigned to more than one brand are omitted. SKU is not treated as a manufacturer part number. Physical condition is included only when a `Condition` or `Stan` attribute explicitly contains `new`, `used`, or `refurbished`. Check the resulting feed before using it for second-hand or refurbished goods.
 
 When provided by product attributes, color, size, and material are included in the feed. Variations use their selected values and inherit other values from the parent product.
 
@@ -100,6 +100,10 @@ When enabled, the OpenAI Ads Pixel sends page and product identifiers, cart item
 OpenAI retrieves the file after the store owner adds its Hosted URL in OpenAI Ads. That retrieval is governed by the store owner's agreement with OpenAI.
 
 == Changelog ==
+
+= 1.2.0 =
+* Use the store name as the brand for products without a brand.
+* Show how many products were excluded from the feed and why.
 
 = 1.1.1 =
 * Improve the WooCommerce settings screen and product category selection layout.

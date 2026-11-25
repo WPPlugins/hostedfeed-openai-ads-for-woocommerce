@@ -32,10 +32,50 @@ final class PF_OAI_Ads_Catalog {
 		'is_ads_eligible',
 	);
 
+	public static function exclusion_summary( array $excluded ) {
+		$labels = array(
+			/* translators: %d: number of products. */
+			'variant_options' => __( '%d without selected variation options', 'hostedfeed-openai-ads-for-woocommerce' ),
+			/* translators: %d: number of products. */
+			'price'           => __( '%d without a price', 'hostedfeed-openai-ads-for-woocommerce' ),
+			/* translators: %d: number of products. */
+			'image'           => __( '%d without a product image', 'hostedfeed-openai-ads-for-woocommerce' ),
+			/* translators: %d: number of products. */
+			'brand_ambiguous' => __( '%d with more than one brand', 'hostedfeed-openai-ads-for-woocommerce' ),
+			/* translators: %d: number of products. */
+			'brand_missing'   => __( '%d without a brand', 'hostedfeed-openai-ads-for-woocommerce' ),
+			/* translators: %d: number of products. */
+			'title'           => __( '%d without a name', 'hostedfeed-openai-ads-for-woocommerce' ),
+			/* translators: %d: number of products. */
+			'url'             => __( '%d without a public product URL', 'hostedfeed-openai-ads-for-woocommerce' ),
+		);
+
+		$counts = array();
+		foreach ( array_keys( $labels ) as $reason ) {
+			if ( ! empty( $excluded[ $reason ] ) ) {
+				$counts[ $reason ] = absint( $excluded[ $reason ] );
+			}
+		}
+		if ( empty( $counts ) ) {
+			return '';
+		}
+		arsort( $counts );
+
+		$parts = array();
+		foreach ( $counts as $reason => $count ) {
+			$parts[] = sprintf( $labels[ $reason ], $count );
+		}
+
+		/* translators: %s: comma-separated list of exclusion reasons with product counts. */
+		return sprintf( __( 'Excluded: %s.', 'hostedfeed-openai-ads-for-woocommerce' ), implode( ', ', $parts ) );
+	}
+
 	public function build_snapshot( array $selected_categories = array() ) {
 		$rows         = array();
+		$excluded     = array();
 		$source_items = 0;
 		$page         = 1;
+		$store_brand  = $this->plain_text( get_bloginfo( 'name' ) );
 
 		do {
 			$result = wc_get_products(
@@ -65,10 +105,7 @@ final class PF_OAI_Ads_Catalog {
 							continue;
 						}
 						++$source_items;
-						$row = $this->product_row( $variation, $product );
-						if ( null !== $row ) {
-							$rows[] = $row;
-						}
+						$this->collect( $this->product_row( $variation, $product, $store_brand ), $rows, $excluded );
 					}
 					continue;
 				}
@@ -78,25 +115,40 @@ final class PF_OAI_Ads_Catalog {
 				}
 
 				++$source_items;
-				$row = $this->product_row( $product );
-				if ( null !== $row ) {
-					$rows[] = $row;
-				}
+				$this->collect( $this->product_row( $product, null, $store_brand ), $rows, $excluded );
 			}
 
 			++$page;
 		} while ( $page <= $result->max_num_pages );
 
+		if ( 0 === $source_items ) {
+			$message = empty( $selected_categories )
+				? __( 'No published simple products or variations were found.', 'hostedfeed-openai-ads-for-woocommerce' )
+				: __( 'No published simple products or variations were found in the selected product categories.', 'hostedfeed-openai-ads-for-woocommerce' );
+			return new WP_Error( 'catalog_empty', $message );
+		}
+
 		if ( empty( $rows ) ) {
-			return new WP_Error( 'catalog_data', __( 'No eligible products could be added to the feed.', 'hostedfeed-openai-ads-for-woocommerce' ) );
+			return new WP_Error( 'catalog_data', trim( __( 'No eligible products could be added to the feed.', 'hostedfeed-openai-ads-for-woocommerce' ) . ' ' . self::exclusion_summary( $excluded ) ) );
 		}
 
 		return array(
-			'csv'            => $this->render_csv( $rows ),
-			'source_items'   => $source_items,
-			'output_items'   => count( $rows ),
-			'excluded_items' => max( 0, $source_items - count( $rows ) ),
+			'csv'              => $this->render_csv( $rows ),
+			'source_items'     => $source_items,
+			'output_items'     => count( $rows ),
+			'excluded_items'   => max( 0, $source_items - count( $rows ) ),
+			'excluded_reasons' => $excluded,
 		);
+	}
+
+	private function collect( $row, array &$rows, array &$excluded ) {
+		if ( is_wp_error( $row ) ) {
+			$reason              = $row->get_error_code();
+			$excluded[ $reason ] = isset( $excluded[ $reason ] ) ? $excluded[ $reason ] + 1 : 1;
+			return;
+		}
+
+		$rows[] = $row;
 	}
 
 	private function matches_categories( WC_Product $product, array $selected_categories ) {
@@ -118,20 +170,40 @@ final class PF_OAI_Ads_Catalog {
 		return false;
 	}
 
-	private function product_row( WC_Product $product, ?WC_Product $parent = null ) {
-		$source      = $parent ? $parent : $product;
+	private function product_row( WC_Product $product, ?WC_Product $parent, $store_brand ) {
+		$source   = $parent ? $parent : $product;
+		$variants = $this->variant_data( $product, $parent );
+		if ( null === $variants ) {
+			return new WP_Error( 'variant_options' );
+		}
+
+		$price = $this->money( $this->regular_price( $product ) );
+		if ( '' === $price ) {
+			return new WP_Error( 'price' );
+		}
+
+		$image_url = $this->image_url( $product, $parent );
+		if ( ! wp_http_validate_url( $image_url ) ) {
+			return new WP_Error( 'image' );
+		}
+
+		$brand = $this->brand( $source, $store_brand );
+		if ( is_wp_error( $brand ) ) {
+			return $brand;
+		}
+
 		$title       = $this->title( $product, $parent );
 		$description = $this->description( $product, $parent );
-		$url         = $product->get_permalink();
-		$image_url   = $this->image_url( $product, $parent );
-		$brand       = $this->brand( $source );
-		$price       = $this->money( $this->regular_price( $product ) );
-		$variants    = $this->variant_data( $product, $parent );
-		$attributes  = is_wp_error( $variants ) ? array() : $this->product_attributes( $source, $variants );
-
-		if ( '' === $title || '' === $description || ! wp_http_validate_url( $url ) || ! wp_http_validate_url( $image_url ) || '' === $brand || '' === $price || is_wp_error( $variants ) ) {
-			return null;
+		if ( '' === $title || '' === $description ) {
+			return new WP_Error( 'title' );
 		}
+
+		$url = $product->get_permalink();
+		if ( ! wp_http_validate_url( $url ) ) {
+			return new WP_Error( 'url' );
+		}
+
+		$attributes = $this->product_attributes( $source, $variants );
 
 		$sale_price = '';
 		if ( $product->is_on_sale() ) {
@@ -221,7 +293,7 @@ final class PF_OAI_Ads_Catalog {
 		}
 
 		if ( empty( $options ) ) {
-			return new WP_Error( 'variant_data', __( 'A variation has no selected options.', 'hostedfeed-openai-ads-for-woocommerce' ) );
+			return null;
 		}
 
 		return array_merge(
@@ -309,37 +381,47 @@ final class PF_OAI_Ads_Catalog {
 		return $image_id ? (string) wp_get_attachment_url( $image_id ) : '';
 	}
 
-	private function brand( WC_Product $product ) {
+	private function brand( WC_Product $product, $store_brand ) {
 		$brands = get_the_terms( $product->get_id(), 'product_brand' );
-		if ( is_array( $brands ) && 1 === count( $brands ) ) {
-			return $this->plain_text( $brands[0]->name );
-		}
-		if ( is_array( $brands ) && count( $brands ) > 1 ) {
-			return '';
+		if ( ! is_array( $brands ) || empty( $brands ) ) {
+			$brands = $this->attribute_values( $product, array( 'pa_brand', 'brand', 'marka' ) );
+		} else {
+			$brands = wp_list_pluck( $brands, 'name' );
 		}
 
-		return $this->attribute_value( $product, array( 'pa_brand', 'brand', 'marka' ) );
+		$brands = array_values( array_unique( array_filter( array_map( array( $this, 'plain_text' ), $brands ), 'strlen' ) ) );
+		if ( 1 === count( $brands ) ) {
+			return $brands[0];
+		}
+		if ( count( $brands ) > 1 ) {
+			return new WP_Error( 'brand_ambiguous' );
+		}
+
+		return '' !== $store_brand ? $store_brand : new WP_Error( 'brand_missing' );
 	}
 
 	private function attribute_value( WC_Product $product, array $names ) {
+		$values = $this->attribute_values( $product, $names );
+		return 1 === count( $values ) ? $this->plain_text( (string) reset( $values ) ) : '';
+	}
+
+	private function attribute_values( WC_Product $product, array $names ) {
 		foreach ( $product->get_attributes() as $attribute ) {
 			if ( ! $attribute instanceof WC_Product_Attribute ) {
 				continue;
 			}
 			$name = strtolower( wc_clean( $attribute->get_name() ) );
 			if ( in_array( $name, $names, true ) ) {
-				if ( $attribute->is_taxonomy() ) {
-					$values = wc_get_product_terms( $product->get_id(), $attribute->get_name(), array( 'fields' => 'names' ) );
-				} else {
-					$values = $attribute->get_options();
-				}
-				if ( is_array( $values ) && 1 === count( $values ) ) {
-					return $this->plain_text( (string) reset( $values ) );
+				$values = $attribute->is_taxonomy()
+					? wc_get_product_terms( $product->get_id(), $attribute->get_name(), array( 'fields' => 'names' ) )
+					: $attribute->get_options();
+				if ( is_array( $values ) && ! empty( $values ) ) {
+					return array_map( 'strval', $values );
 				}
 			}
 		}
 
-		return '';
+		return array();
 	}
 
 	private function condition( WC_Product $product ) {

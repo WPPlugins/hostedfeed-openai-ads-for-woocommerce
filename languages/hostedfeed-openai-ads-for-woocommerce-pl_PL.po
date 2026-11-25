@@ -141,9 +141,6 @@ msgstr "Jeszcze nie"
 msgid "No eligible products could be added to the feed."
 msgstr "Nie można dodać żadnych kwalifikujących się produktów do pliku."
 
-msgid "A variation has no selected options."
-msgstr "Wariant nie ma wybranych opcji."
-
 msgid "The feed directory could not be created."
 msgstr "Nie udało się utworzyć katalogu pliku produktowego."
 
@@ -212,3 +209,41 @@ msgstr "Zapisano ustawienia piksela."
 
 msgid "Enter a valid Pixel ID before enabling the Pixel."
 msgstr "Wprowadź prawidłowe ID piksela, aby go włączyć."
+
+#, php-format
+msgid "%d without selected variation options"
+msgstr "%d bez wybranych opcji wariantu"
+
+#, php-format
+msgid "%d without a price"
+msgstr "%d bez ceny"
+
+#, php-format
+msgid "%d without a product image"
+msgstr "%d bez zdjęcia produktu"
+
+#, php-format
+msgid "%d with more than one brand"
+msgstr "%d z więcej niż jedną marką"
+
+#, php-format
+msgid "%d without a brand"
+msgstr "%d bez marki"
+
+#, php-format
+msgid "%d without a name"
+msgstr "%d bez nazwy"
+
+#, php-format
+msgid "%d without a public product URL"
+msgstr "%d bez publicznego adresu URL produktu"
+
+#, php-format
+msgid "Excluded: %s."
+msgstr "Pominięto: %s."
+
+msgid "No published simple products or variations were found."
+msgstr "Nie znaleziono opublikowanych produktów prostych ani wariantów."
+
+msgid "No published simple products or variations were found in the selected product categories."
+msgstr "Nie znaleziono opublikowanych produktów prostych ani wariantów w wybranych kategoriach produktów."

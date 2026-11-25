@@ -205,6 +205,9 @@ final class PF_OAI_Ads_Admin {
 				</div>
 				<strong class="pf-oai-ads-pill <?php echo $has_error ? 'warning' : 'success'; ?>"><?php echo esc_html( $has_error ? __( 'Needs attention', 'hostedfeed-openai-ads-for-woocommerce' ) : __( 'Available', 'hostedfeed-openai-ads-for-woocommerce' ) ); ?></strong>
 			</div>
+			<?php if ( $has_error ) : ?>
+				<p class="pf-oai-ads-helper pf-oai-ads-last-error"><?php echo esc_html( $status['last_error'] ); ?></p>
+			<?php endif; ?>
 
 			<label class="pf-oai-ads-label" for="pf-oai-ads-feed-url"><?php esc_html_e( 'Hosted URL', 'hostedfeed-openai-ads-for-woocommerce' ); ?></label>
 			<div class="pf-oai-ads-url-row">
@@ -223,6 +226,10 @@ final class PF_OAI_Ads_Admin {
 				<?php $this->render_count( __( 'Included in feed', 'hostedfeed-openai-ads-for-woocommerce' ), $status, 'output_items' ); ?>
 				<?php $this->render_count( __( 'Excluded', 'hostedfeed-openai-ads-for-woocommerce' ), $status, 'excluded_items' ); ?>
 			</div>
+			<?php $exclusions = PF_OAI_Ads_Catalog::exclusion_summary( isset( $status['excluded_reasons'] ) && is_array( $status['excluded_reasons'] ) ? $status['excluded_reasons'] : array() ); ?>
+			<?php if ( '' !== $exclusions ) : ?>
+				<p class="pf-oai-ads-helper pf-oai-ads-exclusions"><?php echo esc_html( $exclusions ); ?></p>
+			<?php endif; ?>
 
 			<div class="pf-oai-ads-actions">
 				<?php $this->action_form( 'pf_oai_ads_generate', __( 'Regenerate now', 'hostedfeed-openai-ads-for-woocommerce' ), 'button button-primary' ); ?>
