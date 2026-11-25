@@ -39,9 +39,12 @@ final class PF_OAI_Ads_Conversions {
 	}
 
 	public function initialize() {
+		// An order is queued when it is placed: the classic checkout creates it as pending, the
+		// block checkout turns its draft into a pending order. Later status changes and the
+		// payment are checks again, for an order placed while sending was off or failed earlier.
+		add_action( 'woocommerce_checkout_order_processed', array( $this, 'queue_order' ) );
+		add_action( 'woocommerce_order_status_changed', array( $this, 'queue_order' ) );
 		add_action( 'woocommerce_payment_complete', array( $this, 'queue_order' ) );
-		add_action( 'woocommerce_order_status_processing', array( $this, 'queue_order' ) );
-		add_action( 'woocommerce_order_status_completed', array( $this, 'queue_order' ) );
 		add_action( self::SEND_HOOK, array( $this, 'send_order' ) );
 		add_action( self::FORGET_HOOK, array( $this, 'forget_browser' ) );
 		// WooCommerce's personal data export, erasure and order anonymisation cover the browser data.
@@ -138,6 +141,10 @@ final class PF_OAI_Ads_Conversions {
 			return;
 		}
 		$record = $order->get_meta( self::ORDER_META );
+		// It failed or was cancelled before sending and is a purchase again (paid on a retry).
+		if ( is_array( $record ) && 'finished' === $record['state'] && isset( $record['outcome'] ) && 'not_purchase' === $record['outcome'] ) {
+			$record = null;
+		}
 		if ( is_array( $record ) ) {
 			// Queued earlier, but its send was cancelled while the plugin was off: it goes out now.
 			if ( 'queued' === $record['state'] && false === as_next_scheduled_action( self::SEND_HOOK, array( $order->get_id() ), self::GROUP ) ) {
@@ -171,7 +178,7 @@ final class PF_OAI_Ads_Conversions {
 			$this->finish( $order, $record, 'not_configured' );
 			return;
 		}
-		// Cancelled or refunded while it waited: no longer a purchase.
+		// Failed, cancelled or refunded while it waited: no longer a purchase.
 		if ( ! $this->plugin->counts_as_purchase( $order ) ) {
 			$this->finish( $order, $record, 'not_purchase' );
 			return;

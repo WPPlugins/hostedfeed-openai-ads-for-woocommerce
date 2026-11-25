@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: HostedFeed 1.3.0\n"
+"Project-Id-Version: HostedFeed 1.3.1\n"
 "Report-Msgid-Bugs-To: hello@syntropicsignal.ai\n"
 "POT-Creation-Date: 2026-11-25 10:00+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -505,7 +505,7 @@ msgid "OpenAI Ads Pixel"
 msgstr ""
 
 #: plugin/includes/class-pf-oai-ads-admin.php:760
-msgid "Connect the store with OpenAI Ads to measure page and product views, additions to the cart, checkout starts and paid orders."
+msgid "Connect the store with OpenAI Ads to measure page and product views, additions to the cart, checkout starts and placed orders."
 msgstr ""
 
 #: plugin/includes/class-pf-oai-ads-admin.php:761
@@ -645,7 +645,7 @@ msgid "Sending from the server:"
 msgstr ""
 
 #: plugin/includes/class-pf-oai-ads-admin.php:873
-msgid "The plugin also sends every paid order from your store’s server to OpenAI Ads. The conversion then arrives even when the customer’s browser blocks the Pixel or the customer closes the tab. The server passes the order value, the currency and the product names. For an order the Pixel reported after marketing consent it also adds SHA-256 hashes of the customer data, location data and the available measurement identifiers, IP address and browser information. Without such a report it sends the order without customer data and measurement identifiers. When the Pixel sends the same order too, OpenAI Ads counts it once."
+msgid "The plugin also sends every order placed at checkout from your store’s server to OpenAI Ads. The conversion then arrives even when the customer’s browser blocks the Pixel or the customer closes the tab. The server passes the order value, the currency and the product names. For an order the Pixel reported after marketing consent it also adds SHA-256 hashes of the customer data, location data and the available measurement identifiers, IP address and browser information. Without such a report it sends the order without customer data and measurement identifiers. When the Pixel sends the same order too, OpenAI Ads counts it once."
 msgstr ""
 
 #: plugin/includes/class-pf-oai-ads-admin.php:877
@@ -845,7 +845,7 @@ msgid "Check the status."
 msgstr ""
 
 #: plugin/includes/class-pf-oai-ads-admin.php:962
-msgid "Paid orders go out about ten minutes after payment. If OpenAI Ads rejects the key, the plugin holds the orders and sends them after you save a current key."
+msgid "Orders go out about ten minutes after they are placed. If OpenAI Ads rejects the key, the plugin holds the orders and sends them after you save a current key."
 msgstr ""
 
 #: plugin/includes/class-pf-oai-ads-admin.php:965
@@ -853,7 +853,7 @@ msgid "How to read the results"
 msgstr ""
 
 #: plugin/includes/class-pf-oai-ads-admin.php:966
-msgid "page_viewed is a visit to a page and contents_viewed a product view. items_added is an addition to the cart, checkout_started the start of checkout and order_created a paid order. registration_completed is a new customer account and search_results_viewed a product search. Receiving an event does not yet mean a conversion attributed to an ad."
+msgid "page_viewed is a visit to a page and contents_viewed a product view. items_added is an addition to the cart, checkout_started the start of checkout and order_created a placed order. registration_completed is a new customer account and search_results_viewed a product search. Receiving an event does not yet mean a conversion attributed to an ad."
 msgstr ""
 
 #: plugin/includes/class-pf-oai-ads-admin.php:968

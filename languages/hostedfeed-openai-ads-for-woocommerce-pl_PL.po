@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: HostedFeed 1.3.0\n"
+"Project-Id-Version: HostedFeed 1.3.1\n"
 "Report-Msgid-Bugs-To: hello@syntropicsignal.ai\n"
 "POT-Creation-Date: 2026-11-25 10:00+0100\n"
 "PO-Revision-Date: 2026-11-25 10:00+0100\n"
@@ -503,8 +503,8 @@ msgid "OpenAI Ads Pixel"
 msgstr "Piksel OpenAI Ads"
 
 #: plugin/includes/class-pf-oai-ads-admin.php:760
-msgid "Connect the store with OpenAI Ads to measure page and product views, additions to the cart, checkout starts and paid orders."
-msgstr "Połącz sklep z OpenAI Ads, aby mierzyć wyświetlenia stron i produktów, dodanie do koszyka, rozpoczęcie zamówienia i opłacone zamówienia."
+msgid "Connect the store with OpenAI Ads to measure page and product views, additions to the cart, checkout starts and placed orders."
+msgstr "Połącz sklep z OpenAI Ads, aby mierzyć wyświetlenia stron i produktów, dodanie do koszyka, rozpoczęcie zamówienia i złożone zamówienia."
 
 #: plugin/includes/class-pf-oai-ads-admin.php:761
 msgid "Measurement uses the official OpenAI library after marketing consent in the WordPress Consent API. Customer data such as e-mail, phone, first and last name is passed as SHA-256 hashes; postal code, city, region and country are passed without hashing. The library stores the __oppref and __obref cookies. When a browser blocks the library, the store forwards the basic events to OpenAI itself, without customer data. Include this measurement in the store’s cookie notice and privacy policy."
@@ -643,8 +643,8 @@ msgid "Sending from the server:"
 msgstr "Wysyłka z serwera:"
 
 #: plugin/includes/class-pf-oai-ads-admin.php:873
-msgid "The plugin also sends every paid order from your store’s server to OpenAI Ads. The conversion then arrives even when the customer’s browser blocks the Pixel or the customer closes the tab. The server passes the order value, the currency and the product names. For an order the Pixel reported after marketing consent it also adds SHA-256 hashes of the customer data, location data and the available measurement identifiers, IP address and browser information. Without such a report it sends the order without customer data and measurement identifiers. When the Pixel sends the same order too, OpenAI Ads counts it once."
-msgstr "Wtyczka wysyła każde opłacone zamówienie do OpenAI Ads także z serwera sklepu. Dzięki temu konwersja dociera, nawet gdy przeglądarka klienta zablokuje Pixel albo klient zamknie kartę. Serwer przekazuje wartość zamówienia, walutę i nazwy produktów. Dla zamówienia zgłoszonego przez Pixel po zgodzie marketingowej dołącza także skróty SHA-256 danych klienta, dane lokalizacji oraz dostępne identyfikatory pomiaru, adres IP i informacje o przeglądarce. Bez takiego zgłoszenia wysyła zamówienie bez danych klienta i identyfikatorów pomiaru. Gdy to samo zamówienie wyśle też Pixel, OpenAI Ads liczy je raz."
+msgid "The plugin also sends every order placed at checkout from your store’s server to OpenAI Ads. The conversion then arrives even when the customer’s browser blocks the Pixel or the customer closes the tab. The server passes the order value, the currency and the product names. For an order the Pixel reported after marketing consent it also adds SHA-256 hashes of the customer data, location data and the available measurement identifiers, IP address and browser information. Without such a report it sends the order without customer data and measurement identifiers. When the Pixel sends the same order too, OpenAI Ads counts it once."
+msgstr "Wtyczka wysyła każde złożone zamówienie do OpenAI Ads także z serwera sklepu. Dzięki temu konwersja dociera, nawet gdy przeglądarka klienta zablokuje Pixel albo klient zamknie kartę. Serwer przekazuje wartość zamówienia, walutę i nazwy produktów. Dla zamówienia zgłoszonego przez Pixel po zgodzie marketingowej dołącza także skróty SHA-256 danych klienta, dane lokalizacji oraz dostępne identyfikatory pomiaru, adres IP i informacje o przeglądarce. Bez takiego zgłoszenia wysyła zamówienie bez danych klienta i identyfikatorów pomiaru. Gdy to samo zamówienie wyśle też Pixel, OpenAI Ads liczy je raz."
 
 #: plugin/includes/class-pf-oai-ads-admin.php:877
 msgid "Invalid key"
@@ -843,16 +843,16 @@ msgid "Check the status."
 msgstr "Sprawdź stan."
 
 #: plugin/includes/class-pf-oai-ads-admin.php:962
-msgid "Paid orders go out about ten minutes after payment. If OpenAI Ads rejects the key, the plugin holds the orders and sends them after you save a current key."
-msgstr "Opłacone zamówienia wychodzą około dziesięciu minut po płatności. Jeśli OpenAI Ads odrzuci klucz, wtyczka wstrzymuje zamówienia i wysyła je po zapisaniu aktualnego klucza."
+msgid "Orders go out about ten minutes after they are placed. If OpenAI Ads rejects the key, the plugin holds the orders and sends them after you save a current key."
+msgstr "Zamówienia wychodzą około dziesięciu minut po złożeniu. Jeśli OpenAI Ads odrzuci klucz, wtyczka wstrzymuje zamówienia i wysyła je po zapisaniu aktualnego klucza."
 
 #: plugin/includes/class-pf-oai-ads-admin.php:965
 msgid "How to read the results"
 msgstr "Jak czytać wyniki?"
 
 #: plugin/includes/class-pf-oai-ads-admin.php:966
-msgid "page_viewed is a visit to a page and contents_viewed a product view. items_added is an addition to the cart, checkout_started the start of checkout and order_created a paid order. registration_completed is a new customer account and search_results_viewed a product search. Receiving an event does not yet mean a conversion attributed to an ad."
-msgstr "page_viewed to wizyta na stronie, a contents_viewed obejrzenie produktu. items_added oznacza dodanie do koszyka, checkout_started rozpoczęcie składania zamówienia, a order_created opłacone zamówienie. registration_completed to nowe konto klienta, a search_results_viewed wyszukiwanie produktów. Samo otrzymanie zdarzenia nie oznacza jeszcze konwersji przypisanej reklamie."
+msgid "page_viewed is a visit to a page and contents_viewed a product view. items_added is an addition to the cart, checkout_started the start of checkout and order_created a placed order. registration_completed is a new customer account and search_results_viewed a product search. Receiving an event does not yet mean a conversion attributed to an ad."
+msgstr "page_viewed to wizyta na stronie, a contents_viewed obejrzenie produktu. items_added oznacza dodanie do koszyka, checkout_started rozpoczęcie składania zamówienia, a order_created złożone zamówienie. registration_completed to nowe konto klienta, a search_results_viewed wyszukiwanie produktów. Samo otrzymanie zdarzenia nie oznacza jeszcze konwersji przypisanej reklamie."
 
 #: plugin/includes/class-pf-oai-ads-admin.php:968
 msgid "Consent and privacy"

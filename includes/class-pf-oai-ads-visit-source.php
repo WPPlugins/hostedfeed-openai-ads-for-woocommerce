@@ -182,8 +182,7 @@ final class PF_OAI_Ads_Visit_Source {
 
 	/**
 	 * Keeps the source with the order the consenting browser reported, and writes the order to
-	 * the WooCommerce log with its value and the names of the bought products. An order paid
-	 * later (a bank transfer) is logged as an order, a paid one as a purchase.
+	 * the WooCommerce log with its value and the names of the bought products.
 	 */
 	public static function record( WC_Order $order, $source, $click_ref ) {
 		if ( is_array( $order->get_meta( self::ORDER_META ) ) ) {

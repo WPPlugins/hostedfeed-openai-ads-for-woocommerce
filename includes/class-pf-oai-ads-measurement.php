@@ -244,8 +244,8 @@ final class PF_OAI_Ads_Measurement {
 	/**
 	 * The order on its confirmation page. A purchase carries the shared event id, the amount, the
 	 * products and the customer's hashed matching data, sent by the browser only after consent.
-	 * Every placed order carries its reference, so the consenting browser can report it to this
-	 * store even when it is paid later (a bank transfer, a payment confirmed after the return).
+	 * Every placed order carries its reference, so the consenting browser reports it to this
+	 * store, also one paid later (a bank transfer, a payment confirmed after the return).
 	 */
 	public function order_data( WC_Order $order ) {
 		// Lets the consenting browser report the order to this store; never sent to OpenAI.
@@ -427,7 +427,7 @@ final class PF_OAI_Ads_Measurement {
 			return new WP_Error( 'unknown_order', 'Unknown order.', array( 'status' => 403 ) );
 		}
 		$placed = $order->get_date_created() ? $order->get_date_created()->getTimestamp() : 0;
-		// Every placed order: one paid later keeps its visit and the browser's references too.
+		// Every placed order, also one paid later, keeps its visit and the browser's references.
 		if ( time() - $placed > self::REPORT_WINDOW || $order->has_status( array( 'failed', 'cancelled', 'refunded', 'checkout-draft' ) ) ) {
 			return new WP_REST_Response( null, 204 );
 		}

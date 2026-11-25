@@ -235,9 +235,11 @@ final class PF_OAI_Ads_Plugin {
 	}
 
 	/**
-	 * Which orders the Pixel reports as a purchase: paid ones, including cash on delivery.
+	 * Which orders count as a purchase: every order a customer placed, also one that waits for
+	 * its payment (a bank transfer, a payment confirmed after the return). Failed, cancelled and
+	 * refunded orders and unfinished checkouts do not.
 	 */
 	public function counts_as_purchase( WC_Order $order ) {
-		return $order->is_paid();
+		return ! $order->has_status( array( 'failed', 'cancelled', 'refunded', 'checkout-draft', 'trash' ) );
 	}
 }

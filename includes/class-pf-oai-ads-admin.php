@@ -759,7 +759,7 @@ final class PF_OAI_Ads_Admin {
 		<section class="pf-oai-ads-panel pf-oai-ads-pixel-panel">
 			<span class="pf-oai-ads-eyebrow"><?php esc_html_e( 'Conversion measurement', 'hostedfeed-openai-ads-for-woocommerce' ); ?></span>
 			<h2><?php esc_html_e( 'OpenAI Ads Pixel', 'hostedfeed-openai-ads-for-woocommerce' ); ?></h2>
-			<p><?php esc_html_e( 'Connect the store with OpenAI Ads to measure page and product views, additions to the cart, checkout starts and paid orders.', 'hostedfeed-openai-ads-for-woocommerce' ); ?></p>
+			<p><?php esc_html_e( 'Connect the store with OpenAI Ads to measure page and product views, additions to the cart, checkout starts and placed orders.', 'hostedfeed-openai-ads-for-woocommerce' ); ?></p>
 			<p class="pf-oai-ads-help"><?php esc_html_e( 'Measurement uses the official OpenAI library after marketing consent in the WordPress Consent API. Customer data such as e-mail, phone, first and last name is passed as SHA-256 hashes; postal code, city, region and country are passed without hashing. The library stores the __oppref and __obref cookies. When a browser blocks the library, the store forwards the basic events to OpenAI itself, without customer data. Include this measurement in the store’s cookie notice and privacy policy.', 'hostedfeed-openai-ads-for-woocommerce' ); ?></p>
 
 			<div class="pf-oai-ads-setup-steps">
@@ -872,7 +872,7 @@ final class PF_OAI_Ads_Admin {
 		?>
 		<h3><?php esc_html_e( 'Orders sent from the server', 'hostedfeed-openai-ads-for-woocommerce' ); ?></h3>
 		<p class="pf-oai-ads-config-status pf-oai-ads-capi-status"><strong><?php esc_html_e( 'Sending from the server:', 'hostedfeed-openai-ads-for-woocommerce' ); ?></strong> <?php echo esc_html( $state ); ?></p>
-		<p><?php esc_html_e( 'The plugin also sends every paid order from your store’s server to OpenAI Ads. The conversion then arrives even when the customer’s browser blocks the Pixel or the customer closes the tab. The server passes the order value, the currency and the product names. For an order the Pixel reported after marketing consent it also adds SHA-256 hashes of the customer data, location data and the available measurement identifiers, IP address and browser information. Without such a report it sends the order without customer data and measurement identifiers. When the Pixel sends the same order too, OpenAI Ads counts it once.', 'hostedfeed-openai-ads-for-woocommerce' ); ?></p>
+		<p><?php esc_html_e( 'The plugin also sends every order placed at checkout from your store’s server to OpenAI Ads. The conversion then arrives even when the customer’s browser blocks the Pixel or the customer closes the tab. The server passes the order value, the currency and the product names. For an order the Pixel reported after marketing consent it also adds SHA-256 hashes of the customer data, location data and the available measurement identifiers, IP address and browser information. Without such a report it sends the order without customer data and measurement identifiers. When the Pixel sends the same order too, OpenAI Ads counts it once.', 'hostedfeed-openai-ads-for-woocommerce' ); ?></p>
 		<?php if ( isset( $messages[ $view['message'] ] ) ) : ?>
 			<p class="pf-oai-ads-save-success" role="status"><?php echo esc_html( $messages[ $view['message'] ] ); ?></p>
 		<?php elseif ( 'capi_invalid' === $view['message'] ) : ?>
@@ -961,11 +961,11 @@ final class PF_OAI_Ads_Admin {
 				<ol class="pf-oai-ads-guide-steps">
 					<li><b><?php esc_html_e( 'Create a key.', 'hostedfeed-openai-ads-for-woocommerce' ); ?></b> <?php esc_html_e( 'In OpenAI Ads Conversions open the data source of the store and create a key in the Conversion keys section.', 'hostedfeed-openai-ads-for-woocommerce' ); ?></li>
 					<li><b><?php esc_html_e( 'Save it in the plugin.', 'hostedfeed-openai-ads-for-woocommerce' ); ?></b> <?php esc_html_e( 'Paste the key in the Pixel tab under “Orders sent from the server” and save. The Pixel must be on.', 'hostedfeed-openai-ads-for-woocommerce' ); ?></li>
-					<li><b><?php esc_html_e( 'Check the status.', 'hostedfeed-openai-ads-for-woocommerce' ); ?></b> <?php esc_html_e( 'Paid orders go out about ten minutes after payment. If OpenAI Ads rejects the key, the plugin holds the orders and sends them after you save a current key.', 'hostedfeed-openai-ads-for-woocommerce' ); ?></li>
+					<li><b><?php esc_html_e( 'Check the status.', 'hostedfeed-openai-ads-for-woocommerce' ); ?></b> <?php esc_html_e( 'Orders go out about ten minutes after they are placed. If OpenAI Ads rejects the key, the plugin holds the orders and sends them after you save a current key.', 'hostedfeed-openai-ads-for-woocommerce' ); ?></li>
 				</ol>
 
 				<h3><?php esc_html_e( 'How to read the results', 'hostedfeed-openai-ads-for-woocommerce' ); ?></h3>
-				<p><?php esc_html_e( 'page_viewed is a visit to a page and contents_viewed a product view. items_added is an addition to the cart, checkout_started the start of checkout and order_created a paid order. registration_completed is a new customer account and search_results_viewed a product search. Receiving an event does not yet mean a conversion attributed to an ad.', 'hostedfeed-openai-ads-for-woocommerce' ); ?></p>
+				<p><?php esc_html_e( 'page_viewed is a visit to a page and contents_viewed a product view. items_added is an addition to the cart, checkout_started the start of checkout and order_created a placed order. registration_completed is a new customer account and search_results_viewed a product search. Receiving an event does not yet mean a conversion attributed to an ad.', 'hostedfeed-openai-ads-for-woocommerce' ); ?></p>
 
 				<h3><?php esc_html_e( 'Consent and privacy', 'hostedfeed-openai-ads-for-woocommerce' ); ?></h3>
 				<p><?php esc_html_e( 'The Pixel works after marketing consent and does not add its own banner. The official OpenAI library stores the __oppref cookie for 30 days and __obref for 365 days; withdrawing consent stops measurement. After consent the Pixel passes e-mail, phone, first and last name as SHA-256 hashes, and postal code, city, region and country without hashing. When the library is blocked, the store forwards the basic events to OpenAI. If another integration already runs the same Pixel ID, the plugin stands down so events are not counted twice.', 'hostedfeed-openai-ads-for-woocommerce' ); ?></p>

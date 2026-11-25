@@ -497,7 +497,7 @@
 				return;
 			}
 			orderSent = true;
-			// An order paid later (a bank transfer) is only reported now; the server sends it once paid.
+			// A failed or cancelled order is only reported to the store, never measured.
 			if ( typeof order.eventId === 'string' && ! orderSeen( order.eventId ) ) {
 				try {
 					win.sessionStorage.setItem( orderKey, order.eventId );
