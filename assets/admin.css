@@ -1102,3 +1102,48 @@
 		margin-left: 25px;
 	}
 }
+
+/* E-mail notifications: the question above the tabs, the switch in Help. */
+.pf-oai-ads-wrap .pf-oai-ads-notify-card {
+	margin: 0 0 16px;
+	border-color: var(--pf-black);
+}
+
+.pf-oai-ads-wrap .pf-oai-ads-notify-form p {
+	margin: 0 0 10px;
+}
+
+.pf-oai-ads-wrap .pf-oai-ads-notify-title {
+	font-size: 15px;
+}
+
+.pf-oai-ads-wrap .pf-oai-ads-notify-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+.pf-oai-ads-wrap .pf-oai-ads-notify-row input[type="email"] {
+	flex: 1 1 240px;
+	max-width: 360px;
+	min-height: 36px;
+}
+
+.pf-oai-ads-wrap .pf-oai-ads-notify-form .description {
+	color: var(--pf-muted, #555);
+	font-size: 12px;
+}
+
+.pf-oai-ads-wrap .pf-oai-ads-notify-result {
+	margin: 0 0 16px;
+	padding: 10px 14px;
+	border: 1px solid #c3e6cb;
+	border-radius: 8px;
+	background: #f0faf2;
+}
+
+.pf-oai-ads-wrap .pf-oai-ads-notify-result.error {
+	border-color: #f1c0c0;
+	background: #fdf2f2;
+}

@@ -199,6 +199,7 @@ final class PF_OAI_Ads_Admin {
 			</nav>
 
 			<?php $this->render_banners( $view ); ?>
+			<?php $this->plugin->notifications()->render_card(); ?>
 
 			<?php foreach ( $tabs as $id => $label ) : ?>
 				<section
@@ -222,6 +223,7 @@ final class PF_OAI_Ads_Admin {
 							$this->render_pixel( $view );
 							break;
 						default:
+							$this->plugin->notifications()->render_settings();
 							$this->render_help();
 					}
 					?>

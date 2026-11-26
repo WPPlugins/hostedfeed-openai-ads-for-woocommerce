@@ -22,6 +22,8 @@ final class PF_OAI_Ads_Plugin {
 
 	private $conversions;
 
+	private $notifications;
+
 	private $generating = false;
 
 	private $watching = false;
@@ -39,12 +41,14 @@ final class PF_OAI_Ads_Plugin {
 		$this->feed_file   = new PF_OAI_Ads_Feed_File();
 		$this->measurement = new PF_OAI_Ads_Measurement( $this );
 		$this->conversions = new PF_OAI_Ads_Conversions( $this );
+		$this->notifications = new PF_OAI_Ads_Notifications( $this );
 	}
 
 	public function initialize() {
 		add_action( self::DAILY_HOOK, array( $this, 'run_scheduled_generation' ) );
 		$this->measurement->initialize();
 		$this->conversions->initialize();
+		$this->notifications->initialize();
 		if ( $this->get_pixel_settings()['enabled'] ) {
 			add_filter( 'wp_consent_api_registered_' . plugin_basename( PF_OAI_ADS_FILE ), '__return_true' );
 		}
@@ -62,12 +66,15 @@ final class PF_OAI_Ads_Plugin {
 		}
 		// Orders that waited while the plugin was off go out now.
 		self::instance()->conversions()->resume();
+		self::instance()->notifications()->schedule();
 	}
 
 	public static function deactivate() {
 		wp_clear_scheduled_hook( self::DAILY_HOOK );
 		// Scheduled sends would fail without the plugin; their orders wait for reactivation.
 		self::instance()->conversions()->pause();
+		self::instance()->notifications()->report_deactivation();
+		PF_OAI_Ads_Notifications::unschedule();
 	}
 
 	public function is_woocommerce_available() {
@@ -232,6 +239,10 @@ final class PF_OAI_Ads_Plugin {
 
 	public function conversions() {
 		return $this->conversions;
+	}
+
+	public function notifications() {
+		return $this->notifications;
 	}
 
 	/**

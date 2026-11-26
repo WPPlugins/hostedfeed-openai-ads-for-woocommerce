@@ -37,6 +37,8 @@ delete_option( 'pf_oai_ads_pixel' );
 delete_option( 'pf_oai_ads_event_key' );
 delete_option( 'pf_oai_ads_capi' );
 delete_option( 'pf_oai_ads_capi_waiting' );
+delete_option( 'pf_oai_ads_notifications' );
+delete_option( 'pf_oai_ads_pixel_signals' );
 if ( function_exists( 'as_unschedule_all_actions' ) ) {
 	as_unschedule_all_actions( 'pf_oai_ads_send_order' );
 	as_unschedule_all_actions( 'pf_oai_ads_forget_browser' );
@@ -69,3 +71,4 @@ if ( function_exists( 'wc_get_orders' ) ) {
 }
 delete_metadata( 'user', 0, '_pf_oai_ads_registered', '', true );
 wp_clear_scheduled_hook( 'pf_oai_ads_daily_sync' );
+wp_clear_scheduled_hook( 'pf_oai_ads_notifications_check' );

@@ -1,20 +1,22 @@
-=== OpenAI Ads and ChatGPT Ads for WooCommerce – HostedFeed ===
+=== ChatGPT Ads & OpenAI Ads for WooCommerce – Sell on ChatGPT Shopping ===
 Contributors: syntropicsignal
-Tags: woocommerce, product feed, openai ads, chatgpt ads, catalog
+Tags: chatgpt, chatgpt shopping, chatgpt ads, openai ads, chatgpt business hub
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.1
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-WooCommerce product feed for OpenAI Ads and ChatGPT Ads. Daily catalog sync, feed status, and a Hosted URL.
+Get your WooCommerce products into ChatGPT shopping and ChatGPT Ads: product feed for OpenAI Ads and Business Hub, Pixel and Conversions API.
 
 == Description ==
 
-== Integrate WooCommerce with OpenAI Ads and ChatGPT Ads ==
+== Sell on ChatGPT with your WooCommerce store ==
 
-Connect your WooCommerce product catalog to OpenAI Ads and ChatGPT Ads. HostedFeed prepares a product feed with prices and stock availability, updates it daily, and provides a Hosted URL. Add the URL as a product source in OpenAI Ads and use your catalog in ChatGPT Ads campaigns.
+Put your WooCommerce products in front of ChatGPT users in two ways: in ChatGPT shopping through ChatGPT Business Hub, and in ChatGPT Ads campaigns through OpenAI Ads. The plugin builds both product files from your catalog, keeps them up to date every day, and gives you their addresses to paste in Business Hub and OpenAI Ads. Shoppers who find your products in ChatGPT buy them in your WooCommerce store.
+
+The optional OpenAI Pixel and Conversions API report visits and orders to OpenAI Ads, so ChatGPT Ads campaigns count your sales, and the order screen shows which orders came from ChatGPT Ads, ChatGPT or other AI assistants.
 
 The plugin creates a CSV feed from published simple WooCommerce products and variations. The feed includes product titles, descriptions, prices, availability, images, and brand data. Choose which product categories to include. WooCommerce settings show the number of products in the catalog, items included in the feed, and excluded items.
 
@@ -38,6 +40,10 @@ Business Hub manages your company profile and product catalog in ChatGPT, separa
 == Optional Conversions API ==
 
 With a Conversions API key from OpenAI Ads, the store's server also sends every order placed at checkout to OpenAI Ads, about ten minutes after it is placed. The conversion then arrives even when the shopper's browser blocks the Pixel or the tab is closed. The browser and server copies share an event ID, so OpenAI Ads counts the order once. Customer data goes with the server copy only for orders that the Pixel reported after marketing consent. Orders wait in the WooCommerce Action Scheduler and are retried when OpenAI is unavailable; a rejected key holds them until you save a current key.
+
+== Optional e-mail alerts and weekly summary ==
+
+After you turn them on, the plugin's author e-mails you when the product feed stops updating or loses most of its products, when the Pixel measures no purchases, lacks a consent plugin or runs twice through another integration, and when OpenAI rejects the Conversions API key or orders wait too long to be sent. Every Monday you get a summary of the previous week: orders from ChatGPT Ads, ChatGPT and other AI assistants, their value, the products bought most, and the state of the feed and the Pixel. Notifications are off until you agree, and you can turn them off in the Help tab or from any e-mail.
 
 HostedFeed does not manage campaigns or budgets. Feed generation runs in WordPress and does not require an API key or an external feed synchronization service.
 
@@ -115,6 +121,18 @@ It turns on sending of orders from your store's server. For each order placed at
 
 It has the same products and prices plus a `target_countries` column with the store country set in WooCommerce. The OpenAI Ads feed leaves that column out because OpenAI Ads drops rows that carry it. Both files update together, live under the same private address, and change together when you change the feed address.
 
+= How do I add my WooCommerce products to ChatGPT Business Hub? =
+
+Open WooCommerce > OpenAI Ads > Feed. The ChatGPT Business Hub card has the export address and a button to Business Hub. Sign in with a ChatGPT account, add or claim your company profile and complete the verification, including your store domain. Then, in the products section, choose Hosted URL and paste the address. The export updates with your catalog every day.
+
+= Can shoppers buy inside ChatGPT? =
+
+Shoppers find your products in ChatGPT shopping results and ChatGPT Ads and complete the purchase in your WooCommerce store. Checkout inside ChatGPT (Instant Checkout) is not part of this plugin.
+
+= What do the e-mail notifications send? =
+
+Nothing until you turn them on, on the plugin screen, the Dashboard or the Plugins screen. Then the store sends to the notification service of Syntropic, the plugin's author: the e-mail address you entered, the store's address and name, its language and currency, the plugin and WooCommerce versions, and the address of the plugin settings. Once a day it sends the problems it found, and once a week the order totals: the number and value of all orders and of those from ChatGPT Ads, ChatGPT and other AI assistants, the names of the three products bought most through them, the number of orders sent through the Conversions API, and the number of products in the feed. No customer data is sent. When you deactivate the plugin it tells the service so. You can turn notifications off in the Help tab or from the link in every e-mail.
+
 = Does this plugin manage campaigns or budgets? =
 
 No. It generates and updates the product feed only.
@@ -148,7 +166,21 @@ This plugin connects to OpenAI services only for features the store owner turns 
 
 These services are provided by OpenAI: [Terms of use](https://openai.com/policies/terms-of-use/) and [Privacy policy](https://openai.com/policies/privacy-policy/).
 
+* Syntropic notification service (`https://notify.syntropicsignal.ai`): only after you turn on e-mail notifications, the store sends the data described under "What do the e-mail notifications send?" so that the service can e-mail you alerts and the weekly summary. It is provided by Syntropic, the author of this plugin: [Privacy policy](https://syntropicsignal.ai/privacy/).
+
+== Screenshots ==
+
+1. Overview: the state of the feed and the Pixel, catalog counts and the setup steps.
+2. Feed: the OpenAI Ads feed address and the ChatGPT Business Hub export.
+3. Pixel: the OpenAI Pixel with consent, and orders sent from the server through the Conversions API.
+4. Optional e-mail alerts and the weekly summary of sales from ChatGPT.
+
 == Changelog ==
+
+= 1.4.0 =
+* Optional e-mail alerts when the feed stops updating or loses most products, when the Pixel measures no purchases, lacks a consent plugin or runs twice, and when the Conversions API key is rejected or orders wait too long.
+* Optional weekly summary every Monday: orders and their value from ChatGPT Ads, ChatGPT and other AI assistants, the products bought most, and the state of the feed and the Pixel.
+* Both are off until the store owner turns them on on the plugin screen, the Dashboard or the Plugins screen.
 
 = 1.3.1 =
 * Every placed order counts as a purchase, also one that waits for its payment, such as a bank transfer or a payment confirmed after the return from the payment page. The Pixel measures it on the confirmation page and the Conversions API sends it about ten minutes after it is placed. Failed, cancelled and refunded orders are not counted.
@@ -192,6 +224,9 @@ These services are provided by OpenAI: [Terms of use](https://openai.com/policie
 * Initial release with simple products, variable products, hosted CSV generation, daily updates, manual regeneration, and URL rotation.
 
 == Upgrade Notice ==
+
+= 1.4.0 =
+New: optional e-mail alerts when the feed or the Pixel stops working, and a weekly summary of your sales from ChatGPT Ads and ChatGPT. Every placed order counts as a purchase.
 
 = 1.3.1 =
 Every placed order now counts as a purchase. New: a settings screen with an overview, optional Conversions API for server-side order measurement, visit sources on orders, and a ChatGPT Business Hub export.

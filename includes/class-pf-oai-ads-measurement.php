@@ -165,6 +165,7 @@ final class PF_OAI_Ads_Measurement {
 			'relayUrl'      => esc_url_raw( rest_url( self::REST_NAMESPACE . '/e' ) ),
 			'diagnosticUrl' => esc_url_raw( rest_url( self::REST_NAMESPACE . '/d' ) ),
 			'reportUrl'     => esc_url_raw( rest_url( self::REST_NAMESPACE . '/o' ) ),
+			'signalUrl'     => esc_url_raw( rest_url( self::REST_NAMESPACE . '/s' ) ),
 			'page'          => array(
 				'name'         => self::text( wp_get_document_title() ),
 				'content_type' => 'page',
@@ -345,6 +346,15 @@ final class PF_OAI_Ads_Measurement {
 			array(
 				'methods'             => 'POST',
 				'callback'            => array( $this, 'order_report' ),
+				'permission_callback' => '__return_true',
+			)
+		);
+		register_rest_route(
+			self::REST_NAMESPACE,
+			'/s',
+			array(
+				'methods'             => 'POST',
+				'callback'            => array( $this, 'store_signal' ),
 				'permission_callback' => '__return_true',
 			)
 		);
@@ -570,6 +580,18 @@ final class PF_OAI_Ads_Measurement {
 		}
 		$signals = get_transient( self::DIAGNOSTIC_PREFIX . hash( 'sha256', $token ) );
 		return is_array( $signals ) ? array_values( $signals ) : array();
+	}
+
+	/**
+	 * A storefront page tells the store that another integration runs the same Pixel ID, so the
+	 * owner can be warned about counting twice. Only that one signal is accepted.
+	 */
+	public function store_signal( WP_REST_Request $request ) {
+		$signal = (string) $request->get_param( 'signal' );
+		if ( 'sdk_already_present' === $signal && $this->plugin->get_pixel_settings()['enabled'] && $this->allowed_origin( $request->get_header( 'origin' ) ) && $this->within_rate_limit() ) {
+			PF_OAI_Ads_Notifications::record_signal( $signal );
+		}
+		return new WP_REST_Response( null, 204 );
 	}
 
 	public function diagnostic_report( WP_REST_Request $request ) {

@@ -362,7 +362,26 @@
 		const pixelId = settings.pixelId;
 		const diagnosticToken = takeDiagnosticToken( win );
 		const reported = new Set();
+		// Another integration running the same Pixel ID is worth a warning to the owner, once a tab.
+		const tellStore = ( signal ) => {
+			if ( ! settings.signalUrl ) {
+				return;
+			}
+			const key = `hostedfeed.signal.${ signal }`;
+			try {
+				if ( win.sessionStorage.getItem( key ) ) {
+					return;
+				}
+				win.sessionStorage.setItem( key, '1' );
+			} catch ( error ) {
+				// Without storage the store still limits the signal.
+			}
+			post( win, settings.signalUrl, new URLSearchParams( { signal } ).toString(), 'application/x-www-form-urlencoded' );
+		};
 		const report = ( signal ) => {
+			if ( signal === 'sdk_already_present' ) {
+				tellStore( signal );
+			}
 			if ( ! diagnosticToken || ! settings.diagnosticUrl || reported.has( signal ) ) {
 				return;
 			}

@@ -419,6 +419,19 @@ final class PF_OAI_Ads_Conversions {
 		}
 	}
 
+	/** Orders still waiting to be sent although they were queued more than the given seconds ago. */
+	public function waiting_longer_than( $seconds ) {
+		$count = 0;
+		foreach ( array_unique( array_merge( $this->waiting_ids(), $this->pending_order_ids() ) ) as $order_id ) {
+			$order  = wc_get_order( $order_id );
+			$record = $order instanceof WC_Order ? $order->get_meta( self::ORDER_META ) : null;
+			if ( is_array( $record ) && in_array( $record['state'], array( 'queued', 'waiting' ), true ) && isset( $record['queued_at'] ) && time() - (int) $record['queued_at'] > $seconds ) {
+				++$count;
+			}
+		}
+		return $count;
+	}
+
 	private function pending_order_ids() {
 		if ( ! function_exists( 'as_get_scheduled_actions' ) ) {
 			return array();

@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: HostedFeed 1.3.1\n"
+"Project-Id-Version: HostedFeed 1.4.0\n"
 "Report-Msgid-Bugs-To: hello@syntropicsignal.ai\n"
 "POT-Creation-Date: 2026-11-25 10:00+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -1175,4 +1175,66 @@ msgstr ""
 
 #: plugin/includes/class-pf-oai-ads-admin.php:1014
 msgid "Pixel: no consent plugin"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-notifications.php
+msgid "Enter a valid e-mail address."
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-notifications.php
+msgid "The notification service could not be reached. Try again in a moment."
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-notifications.php
+msgid "Notifications are on. A confirmation is on its way to your inbox."
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-notifications.php
+msgid "Notifications are off."
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-notifications.php
+msgid "Get alerts and a weekly summary of sales from ChatGPT by e-mail"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-notifications.php
+msgid "We e-mail you when the product feed or the Pixel stops working, and every Monday we sum up the orders that came from ChatGPT Ads and ChatGPT. It is free and you can turn it off at any time."
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-notifications.php
+msgid "E-mail address"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-notifications.php
+msgid "Turn on notifications"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-notifications.php
+msgid "Not now"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-notifications.php
+msgid "Turning them on sends this e-mail address, the store address and name, the plugin settings status and weekly order totals (no customer data) to Syntropic, the author of the plugin. Nothing is sent before you agree."
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-notifications.php
+msgid "Privacy policy"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-notifications.php
+msgid "E-mail notifications"
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-notifications.php
+msgid "Alerts and the weekly summary"
+msgstr ""
+
+#. translators: %s: e-mail address.
+#: plugin/includes/class-pf-oai-ads-notifications.php
+#, php-format
+msgid "On. Alerts and the Monday summary go to %s."
+msgstr ""
+
+#: plugin/includes/class-pf-oai-ads-notifications.php
+msgid "Turn off notifications"
 msgstr ""
