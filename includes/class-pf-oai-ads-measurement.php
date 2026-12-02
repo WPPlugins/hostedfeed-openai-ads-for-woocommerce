@@ -246,7 +246,8 @@ final class PF_OAI_Ads_Measurement {
 	 * The order on its confirmation page. A purchase carries the shared event id, the amount, the
 	 * products and the customer's hashed matching data, sent by the browser only after consent.
 	 * Every placed order carries its reference, so the consenting browser reports it to this
-	 * store, also one paid later (a bank transfer, a payment confirmed after the return).
+	 * store, also one paid later (a bank transfer, a payment confirmed after the return, a Breeze
+	 * order still `abandoned` when the shopper arrives): the server copy then carries the click.
 	 */
 	public function order_data( WC_Order $order ) {
 		// Lets the consenting browser report the order to this store; never sent to OpenAI.

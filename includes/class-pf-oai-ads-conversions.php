@@ -30,7 +30,8 @@ final class PF_OAI_Ads_Conversions {
 	// OpenAI accepts events from the last 7 days; the margin absorbs clock differences.
 	const SEND_WINDOW       = 604200;
 	const MAX_CONTENTS      = 100;
-	const CHECKOUT_CHANNELS = array( 'checkout', 'store-api' );
+	// The WooCommerce checkouts and Breeze (Juspay), an external checkout that creates the order.
+	const CHECKOUT_CHANNELS = array( 'checkout', 'store-api', 'breeze' );
 
 	private $plugin;
 
@@ -40,8 +41,9 @@ final class PF_OAI_Ads_Conversions {
 
 	public function initialize() {
 		// An order is queued when it is placed: the classic checkout creates it as pending, the
-		// block checkout turns its draft into a pending order. Later status changes and the
-		// payment are checks again, for an order placed while sending was off or failed earlier.
+		// block checkout turns its draft into a pending order, and Breeze moves its draft or
+		// `abandoned` order to a paid status. Later status changes and the payment are checks
+		// again, for an order placed while sending was off or failed earlier.
 		add_action( 'woocommerce_checkout_order_processed', array( $this, 'queue_order' ) );
 		add_action( 'woocommerce_order_status_changed', array( $this, 'queue_order' ) );
 		add_action( 'woocommerce_payment_complete', array( $this, 'queue_order' ) );
@@ -61,6 +63,17 @@ final class PF_OAI_Ads_Conversions {
 	public function get_status() {
 		$settings = get_option( self::OPTION, array() );
 		return is_array( $settings ) && isset( $settings['status'] ) ? (string) $settings['status'] : '';
+	}
+
+	/**
+	 * The `created_via` values of orders a shopper placed in the storefront. Orders created in the
+	 * admin, over the REST API or by an import are not purchases from a visit, so they are not sent.
+	 * Another checkout that creates WooCommerce orders is allowed with the
+	 * `pf_oai_ads_capi_checkout_channels` filter.
+	 */
+	public static function checkout_channels() {
+		$channels = apply_filters( 'pf_oai_ads_capi_checkout_channels', self::CHECKOUT_CHANNELS );
+		return is_array( $channels ) ? array_values( array_filter( $channels, 'is_string' ) ) : self::CHECKOUT_CHANNELS;
 	}
 
 	public static function valid_key( $key ) {
@@ -137,7 +150,7 @@ final class PF_OAI_Ads_Conversions {
 		if ( ! $this->sending() || ! $order instanceof WC_Order || ! $this->plugin->counts_as_purchase( $order ) ) {
 			return;
 		}
-		if ( ! in_array( $order->get_created_via(), self::CHECKOUT_CHANNELS, true ) ) {
+		if ( ! in_array( $order->get_created_via(), self::checkout_channels(), true ) ) {
 			return;
 		}
 		$record = $order->get_meta( self::ORDER_META );

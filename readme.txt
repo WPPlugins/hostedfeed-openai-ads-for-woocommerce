@@ -4,7 +4,7 @@ Tags: chatgpt, chatgpt shopping, chatgpt ads, openai ads, chatgpt business hub
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -117,6 +117,8 @@ With the Pixel on, the order confirmation page tells your store where the visit 
 
 It turns on sending of orders from your store's server. For each order placed at checkout, also one that waits for its payment, the server sends the order value, currency, and products to OpenAI Ads with the same event ID the Pixel uses. For an order the Pixel reported after marketing consent, it also sends the hashed e-mail, phone, names, and customer number, the postal code, city, and country, the ad click and browser references, the shopper's IP address, and browser information. Other orders go without customer data. The key is stored in the WordPress database and is never shown again on the settings screen. Removing the key stops sending; the send history stays on the orders, and orders still waiting go out if a key is saved again within seven days. The same applies while the plugin is deactivated. An order that fails, is cancelled or is refunded before it goes out is not sent.
 
+Orders placed through the WooCommerce checkout (classic or block) and through Breeze 1-click checkout are sent; an order Breeze keeps as Abandoned is sent once the shopper pays. Orders created in the admin, through the REST API or by an import are not sent. Developers can allow another checkout that creates WooCommerce orders with the `pf_oai_ads_capi_checkout_channels` filter, which receives the list of allowed `created_via` values.
+
 = How is the Business Hub export different from the OpenAI Ads feed? =
 
 It has the same products and prices plus a `target_countries` column with the store country set in WooCommerce. The OpenAI Ads feed leaves that column out because OpenAI Ads drops rows that carry it. Both files update together, live under the same private address, and change together when you change the feed address.
@@ -177,6 +179,10 @@ These services are provided by OpenAI: [Terms of use](https://openai.com/policie
 
 == Changelog ==
 
+= 1.4.1 =
+* Conversions API: orders placed through Breeze 1-click checkout are sent too. Another checkout that creates WooCommerce orders can be allowed with the `pf_oai_ads_capi_checkout_channels` filter.
+* An order a checkout keeps as Abandoned until the payment counts as a purchase once it is paid, in the Pixel, the Conversions API and the weekly summary. If the shopper reaches the confirmation page first, the order is sent from the server with the ad click once it is paid.
+
 = 1.4.0 =
 * Optional e-mail alerts when the feed stops updating or loses most products, when the Pixel measures no purchases, lacks a consent plugin or runs twice, and when the Conversions API key is rejected or orders wait too long.
 * Optional weekly summary every Monday: orders and their value from ChatGPT Ads, ChatGPT and other AI assistants, the products bought most, and the state of the feed and the Pixel.
@@ -224,6 +230,9 @@ These services are provided by OpenAI: [Terms of use](https://openai.com/policie
 * Initial release with simple products, variable products, hosted CSV generation, daily updates, manual regeneration, and URL rotation.
 
 == Upgrade Notice ==
+
+= 1.4.1 =
+Conversions API: orders placed through Breeze 1-click checkout are sent too, once paid.
 
 = 1.4.0 =
 New: optional e-mail alerts when the feed or the Pixel stops working, and a weekly summary of your sales from ChatGPT Ads and ChatGPT. Every placed order counts as a purchase.

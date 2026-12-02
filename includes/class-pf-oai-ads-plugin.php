@@ -248,9 +248,10 @@ final class PF_OAI_Ads_Plugin {
 	/**
 	 * Which orders count as a purchase: every order a customer placed, also one that waits for
 	 * its payment (a bank transfer, a payment confirmed after the return). Failed, cancelled and
-	 * refunded orders and unfinished checkouts do not.
+	 * refunded orders and unfinished checkouts do not. Breeze, an external checkout, creates the
+	 * order before the payment and keeps it as `abandoned` until the shopper pays.
 	 */
 	public function counts_as_purchase( WC_Order $order ) {
-		return ! $order->has_status( array( 'failed', 'cancelled', 'refunded', 'checkout-draft', 'trash' ) );
+		return ! $order->has_status( array( 'failed', 'cancelled', 'refunded', 'checkout-draft', 'abandoned', 'trash' ) );
 	}
 }
